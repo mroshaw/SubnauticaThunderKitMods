@@ -17060,7 +17060,6 @@ GameObject:
   m_Component:
   - component: {fileID: 5419640525344436226}
   - component: {fileID: 5419640525344436227}
-  - component: {fileID: 5419640525344437244}
   m_Layer: 0
   m_Name: ConstructableBounds
   m_TagString: Untagged
@@ -17098,19 +17097,6 @@ MonoBehaviour:
     position: {x: -0.00000023841858, y: 1.593708, z: 0}
     rotation: {x: 0, y: 0, z: 0, w: 0}
     extents: {x: 1.3, y: 1.3, z: 1.3}
---- !u!114 &5419640525344437244
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5419640525344436225}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9ffcce0c6f8ad614fb92c6b6b0dce234, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  renderersObject: {fileID: 0}
 --- !u!1 &5419640525508865586
 GameObject:
   m_ObjectHideFlags: 0
@@ -19954,6 +19940,7 @@ MonoBehaviour:
   fishSettings: {fileID: 11400000, guid: c88806ab8db3ca94ea92c98cd8dabeb9, type: 2}
   movementColliderObjects:
   - {fileID: 7980816449941550037}
+  exclusionColliderObjects: []
   existingTrackObjects:
   - {fileID: 2567647869434544189}
   - {fileID: 2003021190783053398}
@@ -23407,15 +23394,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: b9d8a29fa8de746489c645abd6548e79, type: 3}
---- !u!1 &983013936623265382 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 1866847595583792, guid: b9d8a29fa8de746489c645abd6548e79,
-    type: 3}
-  m_PrefabInstance: {fileID: 982624834879553366}
-  m_PrefabAsset: {fileID: 0}
 --- !u!4 &987097841410696246 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 4534751120464736, guid: b9d8a29fa8de746489c645abd6548e79,
+    type: 3}
+  m_PrefabInstance: {fileID: 982624834879553366}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &983013936623265382 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 1866847595583792, guid: b9d8a29fa8de746489c645abd6548e79,
     type: 3}
   m_PrefabInstance: {fileID: 982624834879553366}
   m_PrefabAsset: {fileID: 0}

@@ -5,11 +5,12 @@ using static DaftAppleGames.HoloDisplays.HoloDisplaysPlugin;
 namespace DaftAppleGames.HoloDisplays
 {
     /// <summary>
-    /// Owns the selected object and rotation speed of one Holo Display, and connects its console to its projector
+    /// Owns the selected object, rotation speed and scale of one Holo Display, and connects its console to its projector
     /// </summary>
     public class HoloDisplay : MonoBehaviour, IConstructable
     {
         [BoxGroup("Components")] [Required] [SerializeField] private HologramConsole console;
+        [BoxGroup("Components")] [Required] [SerializeField] private HologramConsoleLift consoleLift;
         [BoxGroup("Components")] [Required] [SerializeField] private HologramProjector projector;
         [BoxGroup("Components")] [Required] [SerializeField] private PowerConsumer powerConsumer;
 
@@ -18,9 +19,16 @@ namespace DaftAppleGames.HoloDisplays
         [BoxGroup("Rotation Settings")] [SerializeField] private float minRotationSpeed = -50f;
         [BoxGroup("Rotation Settings")] [SerializeField] private float rotationSpeedStep = 10f;
 
+        // 1 is the size that fits the display
+        [BoxGroup("Scale Settings")] [SerializeField] private float defaultScale = 1f;
+        [BoxGroup("Scale Settings")] [SerializeField] private float maxScale = 1.5f;
+        [BoxGroup("Scale Settings")] [SerializeField] private float minScale = 0.5f;
+        [BoxGroup("Scale Settings")] [SerializeField] private float scaleStep = 0.1f;
+
         private string selectedKey;
         private HologramEntry selectedEntry;
         private float rotationSpeed;
+        private float scale;
         private int catalogVersion;
         private bool isInitialised;
         private bool isOn;
@@ -36,6 +44,8 @@ namespace DaftAppleGames.HoloDisplays
             console.NextObjectPressed += SelectNext;
             console.DecreaseSpeedPressed += DecreaseRotationSpeed;
             console.IncreaseSpeedPressed += IncreaseRotationSpeed;
+            console.DecreaseScalePressed += DecreaseScale;
+            console.IncreaseScalePressed += IncreaseScale;
         }
 
         // The game disables this component while the display is not fully built
@@ -45,6 +55,8 @@ namespace DaftAppleGames.HoloDisplays
             console.NextObjectPressed -= SelectNext;
             console.DecreaseSpeedPressed -= DecreaseRotationSpeed;
             console.IncreaseSpeedPressed -= IncreaseRotationSpeed;
+            console.DecreaseScalePressed -= DecreaseScale;
+            console.IncreaseScalePressed -= IncreaseScale;
             SetOn(false);
         }
 
@@ -108,14 +120,17 @@ namespace DaftAppleGames.HoloDisplays
         {
             isInitialised = true;
             rotationSpeed = defaultRotationSpeed;
+            scale = defaultScale;
             if (SaveData.Displays.TryGetValue(GetId(), out HoloDisplayState state))
             {
                 selectedKey = state.ObjectKey;
                 rotationSpeed = Mathf.Clamp(state.RotationSpeed, minRotationSpeed, maxRotationSpeed);
+                scale = Mathf.Clamp(state.Scale, minScale, maxScale);
             }
 
             console.ApplyGameStyle();
             ApplyRotationSpeed();
+            ApplyScale();
             RefreshSelection();
         }
 
@@ -201,10 +216,35 @@ namespace DaftAppleGames.HoloDisplays
             console.SetSpeedButtons(rotationSpeed > minRotationSpeed, rotationSpeed < maxRotationSpeed);
         }
 
+        private void IncreaseScale()
+        {
+            ChangeScale(scaleStep);
+        }
+
+        private void DecreaseScale()
+        {
+            ChangeScale(-scaleStep);
+        }
+
+        private void ChangeScale(float change)
+        {
+            // Rounded so that repeated steps land exactly on the limits
+            scale = Mathf.Clamp(Mathf.Round((scale + change) * 100f) / 100f, minScale, maxScale);
+            ApplyScale();
+            Save();
+        }
+
+        private void ApplyScale()
+        {
+            projector.Scale = scale;
+            console.SetScaleButtons(scale > minScale, scale < maxScale);
+        }
+
         private void SetOn(bool on)
         {
             isOn = on;
             console.SetScreenActive(on);
+            consoleLift.SetPowered(on);
             if (on)
             {
                 ShowHologram();
@@ -229,7 +269,7 @@ namespace DaftAppleGames.HoloDisplays
 
         private void Save()
         {
-            SaveData.Displays[GetId()] = new HoloDisplayState { ObjectKey = selectedKey, RotationSpeed = rotationSpeed };
+            SaveData.Displays[GetId()] = new HoloDisplayState { ObjectKey = selectedKey, RotationSpeed = rotationSpeed, Scale = scale };
         }
 
         private string GetId()

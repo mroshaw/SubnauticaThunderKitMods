@@ -7,5 +7,8 @@ namespace DaftAppleGames.HoloDisplays
     {
         public string ObjectKey { get; set; }
         public float RotationSpeed { get; set; }
+
+        // Displays saved before the scale was added keep this value
+        public float Scale { get; set; } = 1f;
     }
 }

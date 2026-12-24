@@ -2069,11 +2069,14 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   screen: {fileID: 0}
+  screenGroup: {fileID: 0}
   objectNameText: {fileID: 4364413966087530736}
   previousObjectButton: {fileID: 199101832}
   nextObjectButton: {fileID: 4364110191673097268}
   decreaseRotationSpeedButton: {fileID: 9668903}
   increaseRotationSpeedButton: {fileID: 171523629}
+  decreaseScaleButton: {fileID: 0}
+  increaseScaleButton: {fileID: 0}
 --- !u!1 &4395926233017599003
 GameObject:
   m_ObjectHideFlags: 0
@@ -2731,41 +2734,6 @@ PrefabInstance:
   m_Modification:
     m_TransformParent: {fileID: 0}
     m_Modifications:
-    - target: {fileID: 3054337664070710349, guid: 74fb6aa0d7fd2854086265b837b21eaa,
-        type: 3}
-      propertyPath: m_Materials.Array.data[0]
-      value: 
-      objectReference: {fileID: 2100000, guid: 1cf5e17aba059784d974c427647f71ef, type: 2}
-    - target: {fileID: 3283169461557287378, guid: 74fb6aa0d7fd2854086265b837b21eaa,
-        type: 3}
-      propertyPath: m_LocalPosition.x
-      value: 0.997
-      objectReference: {fileID: 0}
-    - target: {fileID: 3283169461557287378, guid: 74fb6aa0d7fd2854086265b837b21eaa,
-        type: 3}
-      propertyPath: m_LocalPosition.y
-      value: 0.668
-      objectReference: {fileID: 0}
-    - target: {fileID: 3283169461557287378, guid: 74fb6aa0d7fd2854086265b837b21eaa,
-        type: 3}
-      propertyPath: m_LocalPosition.z
-      value: 0.008
-      objectReference: {fileID: 0}
-    - target: {fileID: 3498475914570195763, guid: 74fb6aa0d7fd2854086265b837b21eaa,
-        type: 3}
-      propertyPath: m_Materials.Array.data[0]
-      value: 
-      objectReference: {fileID: 2100000, guid: 1cf5e17aba059784d974c427647f71ef, type: 2}
-    - target: {fileID: 3915371848472029030, guid: 74fb6aa0d7fd2854086265b837b21eaa,
-        type: 3}
-      propertyPath: m_Name
-      value: HologramConsoleScreen
-      objectReference: {fileID: 0}
-    - target: {fileID: 5015708818461262373, guid: 74fb6aa0d7fd2854086265b837b21eaa,
-        type: 3}
-      propertyPath: m_Materials.Array.data[0]
-      value: 
-      objectReference: {fileID: 2100000, guid: 1cf5e17aba059784d974c427647f71ef, type: 2}
     - target: {fileID: 5517452021782873628, guid: 74fb6aa0d7fd2854086265b837b21eaa,
         type: 3}
       propertyPath: m_Name
@@ -2824,21 +2792,6 @@ PrefabInstance:
     - target: {fileID: 5517452021782873629, guid: 74fb6aa0d7fd2854086265b837b21eaa,
         type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 5573105400739898799, guid: 74fb6aa0d7fd2854086265b837b21eaa,
-        type: 3}
-      propertyPath: m_Materials.Array.data[0]
-      value: 
-      objectReference: {fileID: 2100000, guid: 1cf5e17aba059784d974c427647f71ef, type: 2}
-    - target: {fileID: 8101395635522538976, guid: 74fb6aa0d7fd2854086265b837b21eaa,
-        type: 3}
-      propertyPath: m_IsActive
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 8630496568539891057, guid: 74fb6aa0d7fd2854086265b837b21eaa,
-        type: 3}
-      propertyPath: m_IsActive
       value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []

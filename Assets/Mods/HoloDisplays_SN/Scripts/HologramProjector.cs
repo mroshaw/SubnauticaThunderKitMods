@@ -16,11 +16,29 @@ namespace DaftAppleGames.HoloDisplays
 
         private GameObject hologram;
         private int latestRequest;
+        private float fittedScale;
+        private float scale = 1f;
 
         /// <summary>
         /// Degrees per second. Positive turns right, negative turns left.
         /// </summary>
         internal float RotationSpeed { get; set; }
+
+        /// <summary>
+        /// Multiplies the size that fits the display. 1 is the fitted size.
+        /// </summary>
+        internal float Scale
+        {
+            get
+            {
+                return scale;
+            }
+            set
+            {
+                scale = value;
+                ApplyScale();
+            }
+        }
 
         private void Update()
         {
@@ -65,11 +83,20 @@ namespace DaftAppleGames.HoloDisplays
             }
 
             hologram = Instantiate(template.Root, transform, false);
-            hologram.transform.localScale = Vector3.one * GetScale(template);
+            fittedScale = GetFittedScale(template);
+            ApplyScale();
             hologram.SetLayerByIndex(gameObject.layer, true);
         }
 
-        private float GetScale(HologramTemplate template)
+        private void ApplyScale()
+        {
+            if (hologram)
+            {
+                hologram.transform.localScale = Vector3.one * (fittedScale * scale);
+            }
+        }
+
+        private float GetFittedScale(HologramTemplate template)
         {
             // Compared this way round so that a flat object can't divide by zero
             return 1f / Mathf.Max(template.Diameter / maxDiameter, template.Height / maxHeight);

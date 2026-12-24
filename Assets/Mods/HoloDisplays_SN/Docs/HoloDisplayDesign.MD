@@ -31,8 +31,8 @@ The main design choices are:
 | B2 | It is placed on the floor inside a base or the Cyclops, and can be rotated during placement. |
 | B3 | While it is a ghost or partly built, it shows no hologram and the console is off. |
 | B4 | It can be deconstructed at any time, and refunds its materials like any other item. |
-| B5 | A base or Cyclops can hold any number of Holo Displays, each with its own object and speed. |
-| B6 | It needs power but uses none. Without power, the hologram is hidden and the console is off. When power returns, it shows the same object at the same speed. |
+| B5 | A base or Cyclops can hold any number of Holo Displays, each with its own object, speed and scale. |
+| B6 | It needs power but uses none. Without power, the hologram is hidden and the console is off. When power returns, it shows the same object at the same speed and scale. |
 
 ### 2.2 Choosing an object
 
@@ -66,6 +66,7 @@ The values for now are a step of 10°/s, a range of -50 to +50°/s, and a defaul
 | ID | Requirement |
 |---|---|
 | H1 | Every object is scaled to fit the same display volume, so a Peeper and a Reaper Leviathan are both readable. |
+| H1a | **Scale Up** and **Scale Down** make the hologram larger or smaller than that fitted size, by one step at a time. The scale stops at the maximum and minimum, and the matching button is disabled there. Changing the object keeps the current scale. |
 | H2 | The whole object uses the hologram material. It casts and receives no shadows. |
 | H3 | Objects with an `Animator` play the idle animation the game gives them by default. No animation is added or tuned. |
 | H4 | The hologram has no gameplay effect: no collision, sound, AI, scanning, picking up, or saving. |
@@ -74,7 +75,7 @@ The values for now are a step of 10°/s, a range of -50 to +50°/s, and a defaul
 
 | ID | Requirement |
 |---|---|
-| P1 | Each display's object and speed are stored with the save game and restored on load. |
+| P1 | Each display's object, speed and scale are stored with the save game and restored on load. |
 | P2 | If a saved object is no longer available, for example because another mod was removed, the display falls back as in S7. |
 
 ### 2.6 Out of scope for version 1
@@ -161,16 +162,18 @@ The whole submarine has 476 renderers, including its interior, so copying it wou
 |---|---|---|
 | `HoloDisplaysPlugin` | Plugin | Startup: logging, options, bundle, localisation, save data, prefab registration. |
 | `HoloDisplayPrefab` | Static class | Registers the buildable: recipe, unlock, icon, placement and prefab setup. |
-| `HoloDisplay` | Component on the root | Owns one display's selection and speed. Reacts to construction and power, and connects the parts below. |
-| `HologramConsole` | Component | The screen only. Raises events for the four buttons, and shows the name and states it is given. |
+| `HoloDisplay` | Component on the root | Owns one display's selection, speed and scale. Reacts to construction and power, and connects the parts below. |
+| `HologramConsole` | Component | The screen only. Raises events for the six buttons, and shows the name and states it is given. |
 | `HologramConsoleInput` | Component | Gives the player a cursor at the console and releases it on exit. |
+| `HologramConsoleLift` | Component on the root | Raises the console when it is clicked, and retracts it when it is not in use (section 5.8). |
+| `HologramConsoleClickTarget` | Component | The area around the retracted console that the player clicks to raise it. |
 | `HologramProjector` | Component | Shows, scales, rotates and clears one display's copy of a hologram. |
 | `HologramCache` | Component, one shared | Loads each object once per game session, and gives displays the finished template. |
 | `HologramTemplateBuilder` | Static class | Strips, converts, measures and centres one object to make its template. |
 | `HologramTemplate` | Plain class | One finished template and its size. |
 | `HologramCatalog` | Plain class, one shared | Builds the ordered list of available creatures and vehicles, and applies section 4. |
 | `HologramEntry` | Plain class | One object in the catalogue: its key, category, name and model. |
-| `HoloDisplaySaveData`, `HoloDisplayState` | Nautilus `SaveDataCache`, and one record in it | Stores selection and speed for each display. |
+| `HoloDisplaySaveData`, `HoloDisplayState` | Nautilus `SaveDataCache`, and one record in it | Stores selection, speed and scale for each display. |
 
 The draft `HologramConsole` mixed the screen, rotation and materials. Its rotation code moved to `HologramProjector`, its material code to `HologramTemplateBuilder`, and its speed settings to `HoloDisplay`. This is the only restructuring done, and it follows the separation of concerns rule in `AGENTS.md`.
 
@@ -180,9 +183,13 @@ flowchart LR
     Input --> Console[HologramConsole]
     Console -->|button events| Display[HoloDisplay]
     Display -->|name and states| Console
+    Player -->|click| Lift[HologramConsoleLift]
+    Display -->|power| Lift
+    Lift -->|screen on or off| Console
+    Lift -->|cursor| Input
     Display -->|next or previous| Catalog[HologramCatalog]
     Catalog -->|reads| PDA[(PDAEncyclopedia and PDAScanner)]
-    Display -->|show, speed| Projector[HologramProjector]
+    Display -->|show, speed, scale| Projector[HologramProjector]
     Projector -->|asks for a copy| Cache[HologramCache]
     Cache -->|loads once| Prefabs[(Game prefabs)]
     Display <--> Save[(HoloDisplaySaveData)]
@@ -191,14 +198,18 @@ flowchart LR
 ### 5.2 Prefab layout
 
 ```
-HoloDisplay                 HoloDisplay, HologramConsole, PowerConsumer,
-                            ConstructableBounds
+HoloDisplay                 HoloDisplay, HologramConsole, HologramConsoleLift,
+                            PowerConsumer, ConstructableBounds
                             + added at registration: PrefabIdentifier, TechTag,
                               LargeWorldEntity, SkyApplier, Constructable
 ├── HoloDisplayModel        everything solid; this is Constructable.model
 │   ├── HologramBase        MeshCollider
 │   │   └── BaseCover       MeshCollider
-│   └── HologramConsole     MeshCollider
+│   ├── HologramConsole     the stand; MeshCollider
+│   └── HologramConsoleHead the frame and screen; MeshCollider
+├── HologramConsoleClickTarget
+│                           HologramConsoleClickTarget, trigger BoxCollider,
+│                           on the Useable layer
 ├── HologramConsoleScreen
 │   └── EditScreen          HologramConsoleInput, Canvas, raycaster, control grid
 └── HologramTransform       HologramProjector; empty until an object is shown
@@ -243,6 +254,8 @@ Each object is processed **once per game session** into a finished, inactive *te
 8. Store it in `HologramCache`, only once every step has finished.
 
 A display then clones the template under its own `HologramTransform`, scales the clone to fit, and destroys its previous clone. The display volume is set on `HologramProjector` in the prefab: 2.0 m across, measured so that the object can turn within it, and 1.4 m high. Clones are needed because each display has its own rotation and animation. They share the template's meshes, animator controller and hologram material, so a clone is cheap.
+
+The player's scale multiplies that fitted size. It starts at 1, and for now goes from 0.5 to 1.5 in steps of 0.1. All four values are on `HoloDisplay` in the prefab. The hologram grows from its centre, 1.5 m up. Above about 1.25, the tallest holograms dip into the projector and the widest ones reach past the base. Wide holograms can pass through the raised console at any scale from about 0.85.
 
 Loading is asynchronous, so quick presses of Next can finish out of order. Each display numbers its requests and ignores any result that is not from its latest one. The template is still kept for next time. The old hologram stays visible until the new one is ready.
 
@@ -294,11 +307,25 @@ The Unity project uses the Gamma colour space, but the game uses Linear. The hol
 
 The game exports the screen's font and image material in a form that does not display properly, so `HologramConsole` replaces both with the game's own when the display starts. This does not show in the editor.
 
+**Previous** and **Next** are at the top of the screen. **Slower**, **Faster**, **Scale Down** and **Scale Up** are along the bottom.
+
 The screen works in the same way as the vanilla Upgrade Console. Its background image is enabled, as it is there, so the whole screen responds to the pointer and not only the buttons.
+
+#### Raising and retracting
+
+The console rests low, so that it doesn't block the view of the hologram. It rises when the player clicks it, not when they come near, so that consoles don't move every time someone walks past. This part is built, but has not been tried in the game (**to verify**).
+
+- **Clicking it while it is down.** The buttons are off then, so the player clicks `HologramConsoleClickTarget`, an invisible box around the retracted console. The game only lets the player click a trigger if it is on the `Useable` layer. The box is only there while the console is down or on its way down, and has power.
+- **Rising.** The stand and the head move together over 0.5 s, and can reverse at any point. The head tilts back as it goes down, and the stand slides into the base. When the console is fully raised, the buttons appear and the player gets the cursor.
+- **Retracting.** The console goes down 3 s after the player leaves the screen, and at once if the power goes. It also starts down when a save loads, so nothing about it is saved.
+- **The object's name stays visible**, so that the player can see what is projected without raising the console. It goes off only when there is no power. `HologramConsoleScreen` follows the head from code. It can't be a child of the head, because everything in `HoloDisplayModel` appears in the build ghost.
+- **The buttons are only there while the console is fully raised**, so they can't be used while it moves. At other times a `CanvasGroup` stops the screen from responding to the pointer, so clicking the name on the lowered console raises it.
+- **Colliders.** Those of the stand and head are off while they move, so that they can't push the player.
+- **Raised pose.** This is the pose in the model. The retracted pose is an offset from it in the Inspector, so exporting the model again does not need new numbers. A stand offset of zero keeps the stand still.
 
 ### 5.9 Saving
 
-`HoloDisplaySaveData` holds a dictionary from the display's `PrefabIdentifier.Id` to its encyclopaedia key and speed. This is the pattern used by Subnautica Pets.
+`HoloDisplaySaveData` holds a dictionary from the display's `PrefabIdentifier.Id` to its encyclopaedia key, speed and scale. Displays saved before the scale was added load at 1. This is the pattern used by Subnautica Pets.
 
 - A display writes its state whenever it changes, so saving does not depend on the display being loaded at that moment.
 - Its record is removed when deconstruction starts, and written again if construction completes.
@@ -391,3 +418,9 @@ Decided earlier the same day:
 - Holograms keep their `Animator` for the default idle animation, with no further tuning.
 - Each object is processed once per game session and shared by all displays (section 5.5).
 - The console screen works like the vanilla Moonpool Upgrade Console, with no added behaviour (section 5.8).
+
+Decided later that day:
+
+- The console rises when the player clicks it, not when they come near, and retracts when it is not in use (section 5.8).
+- Previous and Next are at the top of the screen, and new buttons change the hologram's scale between a minimum and a maximum (sections 2.4 and 5.5).
+- The object's name stays visible while the console is lowered (section 5.8).

@@ -15,16 +15,22 @@ namespace DaftAppleGames.HoloDisplays
         private const string NoObjectsTextKey = "HoloDisplay_NoObjects";
 
         [BoxGroup("UI")] [Required] [SerializeField] private GameObject screen;
+        [BoxGroup("UI")] [Tooltip("Lets the screen respond to the pointer")]
+        [Required] [SerializeField] private CanvasGroup screenGroup;
         [BoxGroup("UI")] [SerializeField] private TextMeshProUGUI objectNameText;
         [BoxGroup("UI")] [SerializeField] private Button previousObjectButton;
         [BoxGroup("UI")] [SerializeField] private Button nextObjectButton;
         [BoxGroup("UI")] [SerializeField] private Button decreaseRotationSpeedButton;
         [BoxGroup("UI")] [SerializeField] private Button increaseRotationSpeedButton;
+        [BoxGroup("UI")] [SerializeField] private Button decreaseScaleButton;
+        [BoxGroup("UI")] [SerializeField] private Button increaseScaleButton;
 
         internal event Action PreviousObjectPressed;
         internal event Action NextObjectPressed;
         internal event Action DecreaseSpeedPressed;
         internal event Action IncreaseSpeedPressed;
+        internal event Action DecreaseScalePressed;
+        internal event Action IncreaseScalePressed;
 
         private void OnEnable()
         {
@@ -32,6 +38,8 @@ namespace DaftAppleGames.HoloDisplays
             nextObjectButton.onClick.AddListener(NextObject);
             decreaseRotationSpeedButton.onClick.AddListener(DecreaseRotationSpeed);
             increaseRotationSpeedButton.onClick.AddListener(IncreaseRotationSpeed);
+            decreaseScaleButton.onClick.AddListener(DecreaseScale);
+            increaseScaleButton.onClick.AddListener(IncreaseScale);
         }
 
         private void OnDisable()
@@ -40,6 +48,8 @@ namespace DaftAppleGames.HoloDisplays
             nextObjectButton.onClick.RemoveListener(NextObject);
             decreaseRotationSpeedButton.onClick.RemoveListener(DecreaseRotationSpeed);
             increaseRotationSpeedButton.onClick.RemoveListener(IncreaseRotationSpeed);
+            decreaseScaleButton.onClick.RemoveListener(DecreaseScale);
+            increaseScaleButton.onClick.RemoveListener(IncreaseScale);
         }
 
         /// <summary>
@@ -48,6 +58,20 @@ namespace DaftAppleGames.HoloDisplays
         internal void SetScreenActive(bool isActive)
         {
             screen.SetActive(isActive);
+        }
+
+        /// <summary>
+        /// Shows or hides the buttons. While they are hidden, the screen still shows the object's name but can't be used.
+        /// </summary>
+        internal void SetButtonsActive(bool isActive)
+        {
+            screenGroup.blocksRaycasts = isActive;
+            previousObjectButton.gameObject.SetActive(isActive);
+            nextObjectButton.gameObject.SetActive(isActive);
+            decreaseRotationSpeedButton.gameObject.SetActive(isActive);
+            increaseRotationSpeedButton.gameObject.SetActive(isActive);
+            decreaseScaleButton.gameObject.SetActive(isActive);
+            increaseScaleButton.gameObject.SetActive(isActive);
         }
 
         /// <summary>
@@ -82,6 +106,15 @@ namespace DaftAppleGames.HoloDisplays
             increaseRotationSpeedButton.interactable = canIncrease;
         }
 
+        /// <summary>
+        /// Disables a scale button when the scale is at its limit
+        /// </summary>
+        internal void SetScaleButtons(bool canDecrease, bool canIncrease)
+        {
+            decreaseScaleButton.interactable = canDecrease;
+            increaseScaleButton.interactable = canIncrease;
+        }
+
         private void IncreaseRotationSpeed()
         {
             IncreaseSpeedPressed?.Invoke();
@@ -90,6 +123,16 @@ namespace DaftAppleGames.HoloDisplays
         private void DecreaseRotationSpeed()
         {
             DecreaseSpeedPressed?.Invoke();
+        }
+
+        private void IncreaseScale()
+        {
+            IncreaseScalePressed?.Invoke();
+        }
+
+        private void DecreaseScale()
+        {
+            DecreaseScalePressed?.Invoke();
         }
 
         private void NextObject()

@@ -1,0 +1,37 @@
+{
+  "$schema": "https://openmods.net/manifest.schema.json",
+  "schemaVersion": 2,
+
+  "slug": "holo-displays-sn",
+  "name": "Holo Displays SN",
+  "description" : "Adds a holographic projector constructible to your base.",
+  "supportedGameId": "subnautica",
+
+  "releaseAssets": ["HoloDisplays_SN*.zip"],
+  "primaryAsset": "HoloDisplays_SN*.zip",
+
+  "readme": "README.md",
+
+  "thumbnail": "thumbnail.png",
+  
+  "links": [
+    { "label": "Discord", "icon": "chat", "url": "https://discord.gg/BJtGSdnRm" },
+    { "label": "Website", "url": "https://github.com/mroshaw/SubnauticaThunderKitMods" }
+  ],
+
+  "media": [
+    { "type": "image", "url": "HoloDisplay.png", "label": "Holographic Display in action" },
+    { "type": "image", "url": "ModOptions.png", "label": "Mod Options" }
+  ],
+
+  "faq": [
+    { "question": "How do I install?", "answer": "Use the OpenMods Manager or extract the zip into your game folder." }
+  ],
+
+  "dependencies": {
+    "1.0.0": [
+      { "modId": 30, "release": "1.0.0-pre.50" },
+      { "modId": 31, "release": "5.4.23.5" }
+    ]
+  }
+}

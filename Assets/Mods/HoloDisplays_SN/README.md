@@ -1,6 +1,6 @@
 # Holo Display SN
 
-Adds a "Holo Display" constructable to the habitat builder. Project holographic images of discovered creatures and vehicles anywhere in your base!
+Adds a "Holo Display" constructible to the habitat builder. Project holographic images of discovered creatures and vehicles anywhere in your base!
 
 ## Features
 
@@ -25,3 +25,4 @@ Also available for Below Zero﻿!
 ## Source Code
 
 All of my mods are open source, and you can find the full source code in my [Subnautica Mods GitHub Repository](https://github.com/mroshaw/SubnauticaThunderKitMods).
+

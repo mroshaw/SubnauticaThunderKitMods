@@ -20,7 +20,7 @@ namespace DaftAppleGames.HoloDisplays
         private float scale = 1f;
 
         /// <summary>
-        /// Degrees per second. Positive turns right, negative turns left.
+        /// Degrees per second. Positive turns right (clockwise from above), negative turns left.
         /// </summary>
         internal float RotationSpeed { get; set; }
 
@@ -44,8 +44,7 @@ namespace DaftAppleGames.HoloDisplays
         {
             if (hologram && RotationSpeed != 0f)
             {
-                // Negated because a positive Y rotation moves the side facing the player to the left
-                transform.Rotate(Vector3.up * -RotationSpeed * Time.deltaTime);
+                transform.Rotate(Vector3.up * RotationSpeed * Time.deltaTime);
             }
         }
 

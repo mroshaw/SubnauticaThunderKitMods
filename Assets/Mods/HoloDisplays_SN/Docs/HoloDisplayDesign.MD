@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| **Status** | The first iteration is built and compiles in Unity. The first game test, on 24 December 2026, led to changes to the console screen's position and the hologram shader, which have not been tried in the game yet. |
+| **Status** | The first iteration is built and compiles in Unity. The first game test, on 24 December 2026, led to changes to the console and the hologram shader. A second test the same day, with every entry unlocked, went well: all holograms looked right except the Crabsnake (section 4.3), whose fix has not been tried in the game yet. |
 | **Target** | Subnautica (Oct-2025 83031), Unity 2019.4.36f1, Nautilus 1.0.0-pre.57 |
 | **Decided** | 24 December 2026, see [section 10](#10-decisions) |
 | **Mod folder** | `Assets/Mods/HoloDisplays_SN` |
@@ -51,7 +51,7 @@ The main design choices are:
 
 | ID | Requirement |
 |---|---|
-| R1 | **`>`** raises the speed by one step and **`<`** lowers it by one step. |
+| R1 | **Rotate Right** raises the speed by one step and **Rotate Left** lowers it by one step. |
 | R2 | Positive speeds rotate right, negative speeds rotate left, and 0 is stopped. |
 | R3 | The speed stops at the maximum and minimum. The matching button is disabled there. |
 | R4 | Rotation is around the vertical axis through the centre of the object. |
@@ -59,7 +59,7 @@ The main design choices are:
 
 The values for now are a step of 10°/s, a range of -50 to +50°/s, and a default of +10°/s. These keep the default and maximum already set in the draft prefab.
 
-"Right" means that the side of the hologram facing the player moves to the player's right. In Unity a positive turn about the Y axis moves the near side to the *left*, so the speed must be negated when it is applied.
+"Right" means clockwise when seen from above, and "left" means anticlockwise. This matches a positive turn about the Y axis in Unity, so the speed is applied as it is. The first version turned the other way, which felt wrong in the game.
 
 ### 2.4 Hologram
 
@@ -68,7 +68,7 @@ The values for now are a step of 10°/s, a range of -50 to +50°/s, and a defaul
 | H1 | Every object is scaled to fit the same display volume, so a Peeper and a Reaper Leviathan are both readable. |
 | H1a | **Scale Up** and **Scale Down** make the hologram larger or smaller than that fitted size, by one step at a time. The scale stops at the maximum and minimum, and the matching button is disabled there. Changing the object keeps the current scale. |
 | H2 | The whole object uses the hologram material. It casts and receives no shadows. |
-| H3 | Objects with an `Animator` play the idle animation the game gives them by default. No animation is added or tuned. |
+| H3 | Objects with an `Animator` play the idle animation the game gives them by default. No animation is added or tuned. The one exception is the Crabsnake (section 4.3). |
 | H4 | The hologram has no gameplay effect: no collision, sound, AI, scanning, picking up, or saving. |
 
 ### 2.5 Saving
@@ -82,7 +82,7 @@ The values for now are a step of 10°/s, a range of -50 to +50°/s, and a defaul
 
 - Choosing the colour or size of the hologram.
 - Plants, base pieces, equipment other than the Seaglide, geology and alien artefacts. The matching rules can be widened later.
-- Any animation beyond the default idle.
+- Any animation beyond the default idle, except for the Crabsnake (section 4.3).
 - Browsing by category or searching.
 - Showing encyclopaedia text on the console.
 
@@ -154,6 +154,8 @@ The whole submarine has 476 renderers, including its interior, so copying it wou
 
 **Seaglide.** It matches a prefab, but only its `3rd Person Model` child should be shown. The prefab also has active objects for its map projection, which would clutter the hologram. The third person model has no `Animator`, so the Seaglide is static. The animated version is the inactive first person model, which is made to be seen from the player's view.
 
+**Crabsnake.** Its default animation is not an idle but the pose for hiding in its mushroom: upright, motionless, and about 20 m behind and 13 m below the place where the model is measured. The hologram therefore looked like a pole circling far from the base. `CrabsnakeHologramAnimation` plays the game's own swim animation instead, which stays where the model is measured. That the Crabsnake now swims above the base is **to verify**.
+
 ## 5. Architecture
 
 ### 5.1 Components
@@ -170,6 +172,7 @@ The whole submarine has 476 renderers, including its interior, so copying it wou
 | `HologramProjector` | Component | Shows, scales, rotates and clears one display's copy of a hologram. |
 | `HologramCache` | Component, one shared | Loads each object once per game session, and gives displays the finished template. |
 | `HologramTemplateBuilder` | Static class | Strips, converts, measures and centres one object to make its template. |
+| `CrabsnakeHologramAnimation` | Component on the Crabsnake hologram only | Plays its swim animation instead of its default pose (section 4.3). |
 | `HologramTemplate` | Plain class | One finished template and its size. |
 | `HologramCatalog` | Plain class, one shared | Builds the ordered list of available creatures and vehicles, and applies section 4. |
 | `HologramEntry` | Plain class | One object in the catalogue: its key, category, name and model. |
@@ -273,7 +276,7 @@ If a prefab fails to load or has no renderers, the cache logs one warning and re
 
 ### 5.6 Idle animation
 
-The `Animator` is kept as it is, with no parameters set by the mod. This should give a calm idle without extra work. I checked seven controllers (Peeper, Stalker, Reaper Leviathan, Sea Dragon, Sea Treader, Seamoth and Prawn Suit):
+The `Animator` is kept as it is, with no parameters set by the mod, except on the Crabsnake (section 4.3). This should give a calm idle without extra work. I checked seven controllers (Peeper, Stalker, Reaper Leviathan, Sea Dragon, Sea Treader, Seamoth and Prawn Suit):
 
 - The five creatures start in their normal swim or walk state. The speed value defaults to 0, or to 1 for the Stalker and Sea Dragon.
 - The Seamoth and Prawn Suit start in their "player out" state.
@@ -307,7 +310,7 @@ The Unity project uses the Gamma colour space, but the game uses Linear. The hol
 
 The game exports the screen's font and image material in a form that does not display properly, so `HologramConsole` replaces both with the game's own when the display starts. This does not show in the editor.
 
-**Previous** and **Next** are at the top of the screen. **Slower**, **Faster**, **Scale Down** and **Scale Up** are along the bottom.
+**Previous** and **Next** are at the top of the screen. **Rotate Left**, **Rotate Right**, **Scale Down** and **Scale Up** are along the bottom.
 
 The screen works in the same way as the vanilla Upgrade Console. Its background image is enabled, as it is there, so the whole screen responds to the pointer and not only the buttons.
 

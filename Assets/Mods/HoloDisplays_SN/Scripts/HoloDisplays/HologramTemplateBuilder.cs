@@ -37,6 +37,10 @@ namespace DaftAppleGames.HoloDisplays
                 return null;
             }
             ConfigureAnimators(model);
+            if (entry.TechType == TechType.Crabsnake)
+            {
+                model.GetComponentInChildren<Animator>(true).gameObject.AddComponent<CrabsnakeHologramAnimation>();
+            }
             ApplyMaterial(model, material);
 
             if (!TryGetBounds(root.transform, out Bounds bounds))

@@ -20,8 +20,9 @@
   ],
 
   "media": [
-    { "type": "image", "url": "HoloDisplay.png", "label": "Holographic Display in action" },
-    { "type": "image", "url": "ModOptions.png", "label": "Mod Options" }
+    { "type": "image", "url": "CrashFishHolo.png", "label": "Crashfish hologram" },
+    { "type": "image", "url": "CyclopsHolo.png", "label": "Cyclops hologram" },
+    { "type": "image", "url": "SeamothHolo.png", "label": "Seamoth hologram" }
   ],
 
   "faq": [

@@ -1,4 +1,5 @@
-﻿using DaftAppleGames.SubnauticaPets.UserInterface;
+﻿using DaftAppleGames.SubnauticaPets.Pets;
+using DaftAppleGames.SubnauticaPets.UserInterface;
 using Nautilus.Json;
 using Nautilus.Options;
 using Nautilus.Options.Attributes;
@@ -44,6 +45,12 @@ namespace DaftAppleGames.SubnauticaPets
         /// </summary>
         [Toggle("Disable Moonpool Collider (Restart Required)", Tooltip="Check this to disable the collider that prevents Pets from falling into the Moonpool. For example, if you have issues with custom vehicles being blocked.")]
         public bool DisableMoonpoolCollider = false;
+
+        /// <summary>
+        /// Toggles the light on DNA sample tubes found in the world.
+        /// </summary>
+        [Toggle("DNA Sample Lights", Tooltip="Check this to have DNA sample tubes emit light. Uncheck to turn the lights off."), OnChange(nameof(OnDnaSampleLightsChanged))]
+        public bool EnableDnaSampleLights = true;
         
         /// <summary>
         /// Display a dialogue with mod credits.
@@ -72,6 +79,14 @@ namespace DaftAppleGames.SubnauticaPets
         private void OnLoggingChanged(ToggleChangedEventArgs eventArgs)
         {
             ModDebugLog.SetDetailedLoggingState(eventArgs.Value);
+        }
+
+        /// <summary>
+        /// Apply the DNA sample light setting to all existing DNA sample tubes
+        /// </summary>
+        private void OnDnaSampleLightsChanged(ToggleChangedEventArgs eventArgs)
+        {
+            PetDna.SetAllLightsEnabled(eventArgs.Value);
         }
     }
 }

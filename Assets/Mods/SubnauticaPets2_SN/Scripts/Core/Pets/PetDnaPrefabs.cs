@@ -3,6 +3,7 @@ using Nautilus.Assets.Gadgets;
 using Nautilus.Assets.PrefabTemplates;
 using Nautilus.Utility;
 using UnityEngine;
+using UWE;
 using static DaftAppleGames.SubnauticaPets.SubnauticaPetsPlugin;
 
 namespace DaftAppleGames.SubnauticaPets.Pets
@@ -71,7 +72,7 @@ namespace DaftAppleGames.SubnauticaPets.Pets
             private const string TextureAssetName = "AlienRobotDnaStrandTexture.png";
             private const string ClassId = "AlienRobotPetDna";
             private const int FindCount = 1;
-            private const float FindProbability = 0.05f;
+            private const float FindProbability = 0.03f;
 
             /// <summary>
             /// Register Alien Robot DNA
@@ -114,7 +115,7 @@ namespace DaftAppleGames.SubnauticaPets.Pets
             private const string TextureAssetName = "BloodCrawlerDnaStrandTexture.png";
             private const string ClassId = "BloodCrawlerPetDna";
             private const int FindCount = 1;
-            private const float FindProbability = 0.08f;
+            private const float FindProbability = 0.05f;
 
             /// <summary>
             /// Register Blood Crawler DNA
@@ -153,7 +154,7 @@ namespace DaftAppleGames.SubnauticaPets.Pets
             private const string TextureAssetName = "CaveCrawlerDnaStrandTexture.png";
             private const string ClassId = "CaveCrawlerPetDna";
             private const int FindCount = 1;
-            private const float FindProbability = 0.10f;
+            private const float FindProbability = 0.06f;
             internal static void Register(GameObject dnaModelGameObject)
             {
                 Info = RegisterDnaPrefab(ClassId, null, null, TextureAssetName, Color.cyan,
@@ -191,7 +192,7 @@ namespace DaftAppleGames.SubnauticaPets.Pets
             private const string TextureAssetName = "CrabSquidDnaStrandTexture.png";
             private const string ClassId = "CrabSquidPetDna";
             private const int FindCount = 1;
-            private const float FindProbability = 0.06f;
+            private const float FindProbability = 0.04f;
 
             /// <summary>
             /// Register Crab Squid DNA
@@ -260,7 +261,7 @@ namespace DaftAppleGames.SubnauticaPets.Pets
                     MaterialUtils.ApplySNShaders(newModel);
 
                     // Configure Prefab
-                    PrefabUtils.AddBasicComponents(obj, clonePrefab.Info.ClassID, clonePrefab.Info.TechType, LargeWorldEntity.CellLevel.VeryFar);
+                    PrefabUtils.AddBasicComponents(obj, clonePrefab.Info.ClassID, clonePrefab.Info.TechType, LargeWorldEntity.CellLevel.Near);
                     PrefabUtils.AddResourceTracker(obj, TechType.None);
                     PetPrefabConfigUtils.SetMeshRenderersColor(newModel, "Ends", color);
                     PetPrefabConfigUtils.AddRotateModel(newModel, "DNA");
@@ -271,8 +272,17 @@ namespace DaftAppleGames.SubnauticaPets.Pets
                     obj.AddComponent<PetDna>();
                 }
             };
+            WorldEntityInfo entityInfo = new WorldEntityInfo
+            {
+                classId = clonePrefab.Info.ClassID,
+                techType = clonePrefab.Info.TechType,
+                localScale = Vector3.one,
+                cellLevel = LargeWorldEntity.CellLevel.Near,
+                slotType = EntitySlot.Type.Small
+            };
+
             clonePrefab.SetGameObject(cloneTemplate);
-            clonePrefab.SetSpawns(lootBiome);
+            clonePrefab.SetSpawns(entityInfo, lootBiome);
             SpawnLocation[] fixedSpawns = GetFixedSpawns(classId);
             if (fixedSpawns.Length > 0)
             {

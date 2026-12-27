@@ -14,5 +14,6 @@ namespace DaftAppleGames.SubnauticaPets
         public DateTime SaveDateTime = DateTime.Now;
         public Version SaveDataVersion = LatestSaveDataVersion;
         public HashSet<PetSaver.PetDetails> PetDetailsHashSet { get; set; }
+        public List<PetDnaResourceStore.PetDnaResource> PetDnaResources { get; set; }
     }
 }

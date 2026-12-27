@@ -12,11 +12,11 @@ This design is based on the draft mod, its proof of concept scene, the exported 
 
 ## 1. Summary
 
-The mod adds one Habitat Builder item, the **Holo Display**. It is a projector base with a console beside it. The projector shows a slowly rotating hologram of a creature or vehicle the player has unlocked in the PDA Encyclopaedia. The console picks the object and controls the rotation.
+The mod adds one Habitat Builder item, the **Holo Display**. It is a projector base with a console beside it. The projector shows a slowly rotating hologram of an object the player has unlocked in the PDA Encyclopaedia. The console picks the object and controls the rotation.
 
 The main design choices are:
 
-- **The encyclopaedia entry is the unit of selection.** Each displayable, unlocked entry is one item in the Previous/Next cycle.
+- **The encyclopaedia entry is the unit of selection.** Each displayable, unlocked entry is one item in the Previous/Next cycle of its category.
 - **Entries are matched to models using the game's own scanner data**, with two overrides: the Cyclops and the Sea Emperor.
 - **A hologram is a stripped copy of the game prefab.** Only the visual parts and the `Animator` are kept, and everything else is removed before it can run.
 - **No Harmony patches are expected.** The game and Nautilus already expose what is needed.
@@ -38,13 +38,14 @@ The main design choices are:
 
 | ID | Requirement |
 |---|---|
-| S0 | Only living creatures and vehicles are offered. Section 4.2 has the exact list. |
+| S0 | Any object that the game links to a prefab is offered. Section 4.2 has the rule. |
 | S1 | Only objects whose encyclopaedia entry is unlocked in the current save are offered. |
-| S2 | **Previous** and **Next** step through them and wrap around at the ends. |
-| S3 | Objects are ordered by encyclopaedia category, then by displayed name. |
-| S4 | The console shows the object's name exactly as the PDA shows it, in the player's language. |
+| S2 | **Previous** and **Next** step through the objects in the current category and wrap around at the ends. |
+| S2a | The category buttons step through the categories in the same way, and select the first object in the new one. They are disabled if there is only one category. |
+| S3 | Categories are ordered by displayed name, and so are the objects in each. Section 4.2 lists the categories. |
+| S4 | The console shows the names of the object and its category exactly as the PDA shows them, in the player's language. |
 | S5 | An entry unlocked while the display exists becomes available without a reload. The current selection does not change. |
-| S6 | All other entries, such as plants, base pieces, remains, logs and equipment other than the Seaglide, are not offered. |
+| S6 | Entries without a prefab, such as logs, are not offered. An object whose prefab turns out to have nothing to show is skipped when it is selected, and is not offered again in that session. |
 | S7 | A newly built display selects the first available object. If there are none, the console says so and Previous/Next are disabled. |
 
 ### 2.3 Rotation
@@ -81,9 +82,9 @@ The values for now are a step of 10°/s, a range of -50 to +50°/s, and a defaul
 ### 2.6 Out of scope for version 1
 
 - Choosing the colour or size of the hologram.
-- Plants, base pieces, equipment other than the Seaglide, geology and alien artefacts. The matching rules can be widened later.
+- Objects that the game doesn't link to a prefab, such as the alien artefacts and skeletons (section 4.2).
 - Any animation beyond the default idle, except for the Crabsnake (section 4.3).
-- Browsing by category or searching.
+- Searching.
 - Showing encyclopaedia text on the console.
 
 ## 3. The draft before the first iteration
@@ -121,28 +122,43 @@ An encyclopaedia entry holds a text key, a category path and artwork. It has no 
 
 ### 4.1 How an entry is matched
 
-The game's scanner table (`PDAScanner.EntryData`) links the two: each row has a `TechType`, the encyclopaedia key it unlocks, and the blueprint it unlocks. For each entry in scope, the first rule that yields a prefab wins:
+The game's scanner table (`PDAScanner.EntryData`) links the two: each row has a `TechType`, the encyclopaedia key it unlocks, and the blueprint it unlocks. For each unlocked entry, the first rule that yields a prefab wins:
 
 1. **Override**, for the Cyclops and the Sea Emperor (section 4.3).
 2. **Scanner row that is not a fragment**: use its `TechType`. This covers the creatures.
 3. **Scanner row that is a fragment**: use the *blueprint* `TechType`, so the entry shows a Seamoth rather than a Seamoth fragment.
 
-An entry with no match is not offered. A debug log line records it when Detailed Logging is on.
+4. **The entry's own key**, if it is also the name of a `TechType`. This covers objects that can't be scanned, such as the Scanner and the Solar Panel.
+
+An entry with no match is not offered.
 
 ### 4.2 What is in scope
 
-| Group | Rule | Entries |
+Eligibility is decided in two steps, so that the mod never has to load prefabs only to find out which are usable:
+
+1. **When the list is built**, an unlocked entry is included if section 4.1 finds a prefab for it. This only reads the game's tables. No prefab is loaded.
+2. **When the object is selected**, its prefab is loaded and prepared (section 5.5). If it has no mesh to show, the display moves on to the next object in the direction the player was going, or to the next category if nothing else in this one can be shown. The object is left out for the rest of the session, by every display.
+
+**Categories** come from the encyclopaedia: an entry's category is its path in the PDA, and the label is the game's text for that path. There are three exceptions. The three kinds of flora (`Exploitable`, `Land` and `Sea`) are one category, with the game's own "Flora" label. "Power" is part of "Habitat Installations". The game's "Scan Data" is shown as "Alien Artefacts", which is the mod's own text. A category only appears once something in it is unlocked. In English, with everything unlocked, they are:
+
+| Category | Path | Entries |
 |---|---|---|
-| Creatures | Path begins `Lifeforms/Fauna`, except `Lifeforms/Fauna/Deceased` and the Stalker Tooth entry | 51 |
-| Vehicles | Named list: `Seamoth`, `Exo` (Prawn Suit), `Cyclops` and `Seaglide` | 4 |
+| Alien Artefacts | `DownloadedData/Precursor/Scan` | 5 |
+| Carnivores | `Lifeforms/Fauna/Carnivores` | 14 |
+| Coral | `Lifeforms/Coral` | 7 |
+| Equipment | `Tech/Equipment` | 9 |
+| Flora | `Lifeforms/Flora` and the paths under it | 47 |
+| Geological Data | `PlanetaryGeology` | 12 |
+| Habitat Installations | `Tech/Habitats` and `Tech/Power` | 18 |
+| Herbivores - Large | `Lifeforms/Fauna/LargeHerbivores` | 7 |
+| Herbivores - Small | `Lifeforms/Fauna/SmallHerbivores` | 14 |
+| Leviathans | `Lifeforms/Fauna/Leviathans` | 8 |
+| Scavengers & Parasites | `Lifeforms/Fauna/Scavengers` | 9 |
+| Vehicles | `Tech/Vehicles` | 6 |
 
-I checked these against the exported `PDAData`, `EntTechData` and `prefabs.db`. 53 of the 55 match a prefab directly. The other two are the Cyclops and the Sea Emperor, covered below. A match means that a prefab exists, not that it has been seen to look right as a hologram.
+The counts, 156 in total, come from the exported `PDAData` and `EntTechData`. They are what step 1 includes. Of the base pieces, the Moonpool and Scanner Room have no mesh in their prefabs, because the game assembles them when they are built, so step 2 skips them. How the other new objects look as holograms is **to verify**.
 
-- **Creatures use a path rule**, so creatures added by other mods appear if they use the same category and a scanner entry.
-- **Vehicles use a named list**, because the PDA's Vehicles category also holds the Mobile Vehicle Bay, Vehicle Upgrade Console and Neptune Escape Rocket. See decision Q9.
-- **Remains are left out** because they are skeletons rather than creatures, and none of the seven matches a prefab.
-
-Widening the scope later means adding a path or a key to these rules.
+The rest of the alien objects and the skeletons are scannable, but the game has no link from their `TechType` to a prefab, so step 1 leaves them out. They would need a list of prefabs written by hand. Objects added by other mods appear if they follow the same rules as the game's own.
 
 ### 4.3 Special cases
 
@@ -164,8 +180,9 @@ The whole submarine has 476 renderers, including its interior, so copying it wou
 |---|---|---|
 | `HoloDisplaysPlugin` | Plugin | Startup: logging, options, bundle, localisation, save data, prefab registration. |
 | `HoloDisplayPrefab` | Static class | Registers the buildable: recipe, unlock, icon, placement and prefab setup. |
+| `BuilderPatches` | Harmony patch | Makes the console face the player when they start to place a display (section 5.3). |
 | `HoloDisplay` | Component on the root | Owns one display's selection, speed and scale. Reacts to construction and power, and connects the parts below. |
-| `HologramConsole` | Component | The screen only. Raises events for the six buttons, and shows the name and states it is given. |
+| `HologramConsole` | Component | The screen only. Raises events for the eight buttons, and shows the names and states it is given. |
 | `HologramConsoleInput` | Component | Gives the player a cursor at the console and releases it on exit. |
 | `HologramConsoleLift` | Component on the root | Raises the console when it is clicked, and retracts it when it is not in use (section 5.8). |
 | `HologramConsoleClickTarget` | Component | The area around the retracted console that the player clicks to raise it. |
@@ -174,8 +191,8 @@ The whole submarine has 476 renderers, including its interior, so copying it wou
 | `HologramTemplateBuilder` | Static class | Strips, converts, measures and centres one object to make its template. |
 | `CrabsnakeHologramAnimation` | Component on the Crabsnake hologram only | Plays its swim animation instead of its default pose (section 4.3). |
 | `HologramTemplate` | Plain class | One finished template and its size. |
-| `HologramCatalog` | Plain class, one shared | Builds the ordered list of available creatures and vehicles, and applies section 4. |
-| `HologramEntry` | Plain class | One object in the catalogue: its key, category, name and model. |
+| `HologramCatalog` | Plain class, one shared | Builds the ordered list of available objects, and applies section 4. |
+| `HologramEntry` | Plain class | One object in the catalogue: its key, category, category name, name and model. |
 | `HoloDisplaySaveData`, `HoloDisplayState` | Nautilus `SaveDataCache`, and one record in it | Stores selection, speed and scale for each display. |
 
 The draft `HologramConsole` mixed the screen, rotation and materials. Its rotation code moved to `HologramProjector`, its material code to `HologramTemplateBuilder`, and its speed settings to `HoloDisplay`. This is the only restructuring done, and it follows the separation of concerns rule in `AGENTS.md`.
@@ -234,6 +251,8 @@ This fits better than cloning a vanilla item as Pet Console does, since nothing 
 
 **Meshes.** The model's meshes stay in the bundle, in `HoloDisplayModel.fbx`, and will be developed further in Blender. The console mesh started from the game's own, so for now the bundle contains a copy of a game asset.
 
+**Starting direction.** The game turns an item's front (+Z) towards the player who is placing it, but the console is on the prefab's +X side. `BuilderPatches` starts the game's own placement rotation at -90 degrees for this item, so the console faces the player, who can still rotate it. The prefab is not turned, because that would also turn displays that are already built.
+
 ### 5.4 The catalogue
 
 - It reads `PDAEncyclopedia.GetEntries()` for what is unlocked and `PDAScanner.GetAllEntriesData()` for the links.
@@ -262,7 +281,7 @@ The player's scale multiplies that fitted size. It starts at 1, and for now goes
 
 Loading is asynchronous, so quick presses of Next can finish out of order. Each display numbers its requests and ignores any result that is not from its latest one. The template is still kept for next time. The old hologram stays visible until the new one is ready.
 
-If a prefab fails to load or has no renderers, the cache logs one warning and remembers the failure for the session. The display shows nothing, and the player can still move on.
+If a prefab fails to load or has no renderers, the cache logs one warning and remembers the failure for the session. The display then moves on to another object (section 4.2).
 
 #### The shared cache
 
@@ -272,7 +291,7 @@ If a prefab fails to load or has no renderers, the cache logs one warning and re
 - **Clearing.** The cache is an active object in the game scene, with the templates under an inactive child. The game destroys it on returning to the main menu, and its `OnDestroy` clears the list and releases the loaded prefabs. The next session starts empty.
 - **Source prefabs.** `CraftData.GetPrefabForTechTypeAsync` never releases what it loads and gives no way to do so. The cache calls `PrefabDatabase.GetPrefabAsync` instead and keeps the request. It must not release it while the template exists, because the template uses the prefab's meshes.
 
-**Memory.** The template adds little, since it has no meshes or textures of its own. The real cost is the source prefab, whose meshes and original textures stay in memory even though the hologram does not use the textures. That is also true for any copy of the creature already loaded in the world, so nothing is stored twice. The worst case is all 55 objects, and only if the player views every one. The total is measured in build stage 2 (**to verify**). If it is too high, the fallback is a limit that drops the least recently used templates that no display is showing.
+**Memory.** The template adds little, since it has no meshes or textures of its own. The real cost is the source prefab, whose meshes and original textures stay in memory even though the hologram does not use the textures. That is also true for any copy of the creature already loaded in the world, so nothing is stored twice. The worst case is all 156 objects, and only if the player views every one. The total is measured in build stage 2 (**to verify**). If it is too high, the fallback is a limit that drops the least recently used templates that no display is showing.
 
 ### 5.6 Idle animation
 
@@ -310,7 +329,7 @@ The Unity project uses the Gamma colour space, but the game uses Linear. The hol
 
 The game exports the screen's font and image material in a form that does not display properly, so `HologramConsole` replaces both with the game's own when the display starts. This does not show in the editor.
 
-**Previous** and **Next** are at the top of the screen. **Rotate Left**, **Rotate Right**, **Scale Down** and **Scale Up** are along the bottom.
+The category is at the top of the screen, between its own **Prev** and **Next** buttons. The object's name is below it, with **Previous** and **Next** underneath. **Rotate Left**, **Rotate Right**, **Scale Down** and **Scale Up** are along the bottom.
 
 The screen works in the same way as the vanilla Upgrade Console. Its background image is enabled, as it is there, so the whole screen responds to the pointer and not only the buttons.
 
@@ -321,12 +340,20 @@ The console rests low, so that it doesn't block the view of the hologram. It ris
 - **Clicking it while it is down.** The buttons are off then, so the player clicks `HologramConsoleClickTarget`, an invisible box around the retracted console. The game only lets the player click a trigger if it is on the `Useable` layer. The box is only there while the console is down or on its way down, and has power.
 - **Rising.** The stand and the head move together over 0.5 s, and can reverse at any point. The head tilts back as it goes down, and the stand slides into the base. When the console is fully raised, the buttons appear and the player gets the cursor.
 - **Retracting.** The console goes down 3 s after the player leaves the screen, and at once if the power goes. It also starts down when a save loads, so nothing about it is saved.
-- **The object's name stays visible**, so that the player can see what is projected without raising the console. It goes off only when there is no power. `HologramConsoleScreen` follows the head from code. It can't be a child of the head, because everything in `HoloDisplayModel` appears in the build ghost.
+- **The names of the object and its category stay visible**, so that the player can see what is projected without raising the console. They go off only when there is no power. `HologramConsoleScreen` follows the head from code. It can't be a child of the head, because everything in `HoloDisplayModel` appears in the build ghost.
 - **The buttons are only there while the console is fully raised**, so they can't be used while it moves. At other times a `CanvasGroup` stops the screen from responding to the pointer, so clicking the name on the lowered console raises it.
-- **Colliders.** Those of the stand and head are off while they move, so that they can't push the player.
+- **Colliders.** Those of the stand and head are off while they move, so that they can't push the player. When the console stops, each one stays off until the player is clear of it, because the game pushes the player out of any collider that they are inside. This has not been tried in the game (**to verify**).
 - **Raised pose.** This is the pose in the model. The retracted pose is an offset from it in the Inspector, so exporting the model again does not need new numbers. A stand offset of zero keeps the stand still.
 
-### 5.9 Saving
+### 5.9 Localisation
+
+- **Text files.** `Localization` holds one JSON file per language, named exactly as the game names it, such as `French.json`. Nautilus loads the whole folder, and the build copies all of it, so a new language needs only a new file. There are files for English, French, German and Spanish.
+- **Missing text.** Nautilus uses the English text for any key, or any language, that has no translation. The game treats `Spanish` and `Spanish (Latin America)` as separate languages, so the second one shows English until it has its own file.
+- **Buttons.** Each button's text has the game's own `TranslationLiveUpdate` component with a key, such as `HoloDisplay_RotateLeft`. It sets the text when the button appears, and again if the player changes language. The English text in the prefab is only for the editor.
+- **Names.** Object and category names come from the game's own text, so the mod doesn't translate them. The exception is "Alien Artefacts", which has the key `HoloDisplay_AlienArtefacts`.
+- **Length.** The text on a small button is cut off if a word is wider than the button at the smallest font size. About 9 letters fit.
+
+### 5.10 Saving
 
 `HoloDisplaySaveData` holds a dictionary from the display's `PrefabIdentifier.Id` to its encyclopaedia key, speed and scale. Displays saved before the scale was added load at 1. This is the pattern used by Subnautica Pets.
 
@@ -348,7 +375,7 @@ The console rests low, so that it doesn't block the view of the hologram. It ris
 |---|---|
 | Recipe | Titanium ×2, Glass ×1, Copper Wire ×1, Computer Chip ×1 |
 | Unlock | Available from the start. The Computer Chip delays it naturally. |
-| Localisation | `Localization/English.json` first, as in Subnautica Pets |
+| Localisation | `Localization`: English, French, German and Spanish (section 5.9) |
 | Mod options | Detailed Logging only, which already exists |
 
 ## 7. Build order
@@ -358,7 +385,7 @@ The first iteration is a complete, playable version of the design, with no separ
 | Stage | Work | Done when |
 |---|---|---|
 | 1. First iteration (built, being tested) | The parts below. | Oli can build a display in the game, step through the unlocked objects, change the speed, and reload the save. |
-| 2. Full check | Fixes from the first iteration, and for any object that looks wrong. | All 55 objects have been stepped through once, and memory use has been measured before and after. |
+| 2. Full check | Fixes from the first iteration, and for any object that looks wrong. | All 156 objects have been stepped through once, and memory use has been measured before and after. |
 | 3. Release | README, `openmods.json`, images. | Packaged and installed from the zip. |
 
 The parts of the first iteration:
@@ -395,7 +422,7 @@ I compared the exported Below Zero source for the main classes this design relie
 | `PDAScanner` | The key, blueprint and encyclopaedia fields are the same, so the matching rules carry over. |
 | `uGUI_InputGroup` | No differences in its public members, so the console carries over. |
 | Nautilus `AddConstructable` | Does not set the ghost material for Below Zero. The port must supply one. |
-| Content | The creature paths, vehicle list and overrides must be worked out again. |
+| Content | The overrides must be worked out again, and the matching checked. |
 
 I recommend finishing the Subnautica version first, then porting to `HoloDisplays_BZ`, as the other mods do. The game-specific parts are the catalogue and its rules, so no shared layer is needed now.
 
@@ -427,3 +454,11 @@ Decided later that day:
 - The console rises when the player clicks it, not when they come near, and retracts when it is not in use (section 5.8).
 - Previous and Next are at the top of the screen, and new buttons change the hologram's scale between a minimum and a maximum (sections 2.4 and 5.5).
 - The object's name stays visible while the console is lowered (section 5.8).
+
+Decided on 27 December 2026:
+
+- The console faces the player when they start to place a display (section 5.3). This has not been tried in the game (**to verify**).
+- The flora categories are merged into one, "Power" is part of "Habitat Installations", and "Scan Data" is shown as "Alien Artefacts" (section 4.2). This has not been tried in the game (**to verify**).
+- The buttons are localised with the game's own component, with French, Spanish and German added. More languages will follow (section 5.9). This has not been tried in the game (**to verify**).
+- Any object with a prefab and a mesh is offered. This replaces the limit to creatures and vehicles, and the answers to Q4, Q5 and Q9. Eligibility stays a simple check, with anything more done when an object is selected (section 4.2). This is built, but has not been tried in the game (**to verify**).
+- The player chooses a category, and Previous and Next stay within it. Categories come from the PDA encyclopaedia (sections 2.2 and 4.2). This is built, but has not been tried in the game (**to verify**).

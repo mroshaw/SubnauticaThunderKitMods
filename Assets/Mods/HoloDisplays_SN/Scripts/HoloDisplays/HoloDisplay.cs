@@ -30,6 +30,7 @@ namespace DaftAppleGames.HoloDisplays
         private float rotationSpeed;
         private float scale;
         private int catalogVersion;
+        private int skipDirection = 1;
         private bool isInitialised;
         private bool isOn;
 
@@ -40,23 +41,29 @@ namespace DaftAppleGames.HoloDisplays
 
         private void OnEnable()
         {
+            console.PreviousCategoryPressed += SelectPreviousCategory;
+            console.NextCategoryPressed += SelectNextCategory;
             console.PreviousObjectPressed += SelectPrevious;
             console.NextObjectPressed += SelectNext;
             console.DecreaseSpeedPressed += DecreaseRotationSpeed;
             console.IncreaseSpeedPressed += IncreaseRotationSpeed;
             console.DecreaseScalePressed += DecreaseScale;
             console.IncreaseScalePressed += IncreaseScale;
+            projector.HologramUnavailable += SkipUnavailable;
         }
 
         // The game disables this component while the display is not fully built
         private void OnDisable()
         {
+            console.PreviousCategoryPressed -= SelectPreviousCategory;
+            console.NextCategoryPressed -= SelectNextCategory;
             console.PreviousObjectPressed -= SelectPrevious;
             console.NextObjectPressed -= SelectNext;
             console.DecreaseSpeedPressed -= DecreaseRotationSpeed;
             console.IncreaseSpeedPressed -= IncreaseRotationSpeed;
             console.DecreaseScalePressed -= DecreaseScale;
             console.IncreaseScalePressed -= IncreaseScale;
+            projector.HologramUnavailable -= SkipUnavailable;
             SetOn(false);
         }
 
@@ -156,19 +163,46 @@ namespace DaftAppleGames.HoloDisplays
             }
         }
 
+        private void SelectPreviousCategory()
+        {
+            skipDirection = 1;
+            Select(HologramCatalog.Main.GetFirstInAdjacentCategory(selectedKey, -1));
+        }
+
+        private void SelectNextCategory()
+        {
+            skipDirection = 1;
+            Select(HologramCatalog.Main.GetFirstInAdjacentCategory(selectedKey, 1));
+        }
+
         private void SelectPrevious()
         {
-            SelectAdjacent(-1);
+            skipDirection = -1;
+            Select(HologramCatalog.Main.GetAdjacent(selectedKey, -1));
         }
 
         private void SelectNext()
         {
-            SelectAdjacent(1);
+            skipDirection = 1;
+            Select(HologramCatalog.Main.GetAdjacent(selectedKey, 1));
         }
 
-        private void SelectAdjacent(int direction)
+        /// <summary>
+        /// Moves on from an object that can't be shown, in the direction the player was going
+        /// </summary>
+        private void SkipUnavailable()
         {
-            HologramEntry entry = HologramCatalog.Main.GetAdjacent(selectedKey, direction);
+            HologramEntry entry = HologramCatalog.Main.GetAdjacent(selectedKey, skipDirection);
+            if (!(entry is null) && entry.Key == selectedKey)
+            {
+                // Nothing else in this category can be shown
+                entry = HologramCatalog.Main.GetFirstInAdjacentCategory(selectedKey, skipDirection);
+            }
+            Select(entry);
+        }
+
+        private void Select(HologramEntry entry)
+        {
             if (entry is null || entry.Key == selectedKey)
             {
                 return;
@@ -187,6 +221,7 @@ namespace DaftAppleGames.HoloDisplays
             }
 
             console.ShowObject(entry);
+            console.SetCategoryButtons(!(entry is null) && HologramCatalog.Main.HasOtherCategory(entry.Category));
             if (isOn && isNewObject)
             {
                 ShowHologram();

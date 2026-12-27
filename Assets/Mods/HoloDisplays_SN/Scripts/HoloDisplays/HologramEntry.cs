@@ -7,6 +7,7 @@ namespace DaftAppleGames.HoloDisplays
     {
         internal string Key { get; }
         internal string Category { get; }
+        internal string CategoryName { get; }
         internal string Name { get; }
         internal TechType TechType { get; }
 
@@ -15,10 +16,11 @@ namespace DaftAppleGames.HoloDisplays
         /// </summary>
         internal string ModelPath { get; }
 
-        internal HologramEntry(string key, string category, string name, TechType techType, string modelPath)
+        internal HologramEntry(string key, string category, string categoryName, string name, TechType techType, string modelPath)
         {
             Key = key;
             Category = category;
+            CategoryName = categoryName;
             Name = name;
             TechType = techType;
             ModelPath = modelPath;

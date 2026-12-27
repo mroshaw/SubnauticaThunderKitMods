@@ -98,6 +98,10 @@ namespace DaftAppleGames.HoloDisplays
 
             HologramTemplate template = CreateTemplate(entry, prefab);
             templates.Add(entry.Key, template);
+            if (template is null)
+            {
+                HologramCatalog.Main.MarkUnusable(entry.Key);
+            }
 
             List<Action<HologramTemplate>> callbacks = waitingCallbacks[entry.Key];
             waitingCallbacks.Remove(entry.Key);

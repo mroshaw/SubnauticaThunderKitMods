@@ -5,22 +5,24 @@ using static DaftAppleGames.HoloDisplays.HoloDisplaysPlugin;
 namespace DaftAppleGames.HoloDisplays
 {
     /// <summary>
-    /// The ordered list of unlocked creatures and vehicles, shared by all Holo Displays
+    /// The ordered list of unlocked objects that have a prefab, shared by all Holo Displays
     /// </summary>
     internal class HologramCatalog
     {
-        private const string CreaturesPath = "Lifeforms/Fauna";
-        private const string RemainsPath = "Lifeforms/Fauna/Deceased";
-        private const string StalkerToothKey = "StalkerTooth";
         private const string CyclopsKey = "Cyclops";
         private const string SeaEmperorKey = "SeaEmperorLeviathan";
         private const string CyclopsModelPath = "HolographicDisplay/HolographicDisplayVisuals/CyclopsMini_Mid";
         private const string SeaglideModelPath = "3rd Person Model";
-
-        private static readonly HashSet<string> VehicleKeys =
-            new HashSet<string>(StringComparer.OrdinalIgnoreCase) { "Seamoth", "Exo", CyclopsKey, "Seaglide" };
+        private const string FloraPath = "Lifeforms/Flora";
+        private const string PowerPath = "Tech/Power";
+        private const string HabitatsPath = "Tech/Habitats";
+        private const string AlienScanPath = "DownloadedData/Precursor/Scan";
+        private const string AlienArtefactsNameKey = "HoloDisplay_AlienArtefacts";
 
         private readonly List<HologramEntry> entries = new List<HologramEntry>();
+
+        // Found to have nothing to show when they were selected, so they are skipped for the rest of the session
+        private readonly HashSet<string> unusableKeys = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
         private Dictionary<string, PDAEncyclopedia.Entry> sessionEntries;
         private bool isOutOfDate;
 
@@ -30,6 +32,14 @@ namespace DaftAppleGames.HoloDisplays
         /// Goes up each time the list may have changed, so that displays know when to look again
         /// </summary>
         internal int Version { get; private set; }
+
+        /// <summary>
+        /// Leaves an entry out from now on, because its prefab can't be shown as a hologram
+        /// </summary>
+        internal void MarkUnusable(string key)
+        {
+            unusableKeys.Add(key);
+        }
 
         /// <summary>
         /// Finds an available entry by its encyclopaedia key
@@ -48,21 +58,81 @@ namespace DaftAppleGames.HoloDisplays
         internal HologramEntry GetFirst()
         {
             Refresh();
-            return entries.Count == 0 ? null : entries[0];
+            return entries.Find(IsUsable);
         }
 
         /// <summary>
-        /// Returns the entry before (-1) or after (1) the given one, wrapping at the ends, or null if there are none
+        /// Returns the entry before (-1) or after (1) the given one in its category, wrapping at the ends,
+        /// or null if there are none
         /// </summary>
         internal HologramEntry GetAdjacent(string key, int direction)
         {
             Refresh();
-            int index = IndexOf(key);
-            if (index < 0)
+            int startIndex = IndexOf(key);
+            if (startIndex < 0)
             {
                 return GetFirst();
             }
-            return entries[(index + direction + entries.Count) % entries.Count];
+
+            // Ends at the given entry itself if there are no others in its category
+            string category = entries[startIndex].Category;
+            int index = startIndex;
+            do
+            {
+                index = GetAdjacentIndex(index, direction);
+            }
+            while (index != startIndex && !(IsInCategory(entries[index], category) && IsUsable(entries[index])));
+            return entries[index];
+        }
+
+        /// <summary>
+        /// Returns the first entry of the category before (-1) or after (1) the given entry's, wrapping at the ends,
+        /// or null if there are none
+        /// </summary>
+        internal HologramEntry GetFirstInAdjacentCategory(string key, int direction)
+        {
+            Refresh();
+            int startIndex = IndexOf(key);
+            if (startIndex < 0)
+            {
+                return GetFirst();
+            }
+
+            // Each category's entries are together in the list. Ends where it started if there is only one category.
+            string category = entries[startIndex].Category;
+            int index = startIndex;
+            do
+            {
+                index = GetAdjacentIndex(index, direction);
+            }
+            while (index != startIndex && (IsInCategory(entries[index], category) || !IsUsable(entries[index])));
+
+            string adjacentCategory = entries[index].Category;
+            return entries.Find(entry => IsInCategory(entry, adjacentCategory) && IsUsable(entry));
+        }
+
+        /// <summary>
+        /// Returns true if there is another category to change to
+        /// </summary>
+        internal bool HasOtherCategory(string category)
+        {
+            Refresh();
+            return entries.Exists(entry => !IsInCategory(entry, category) && IsUsable(entry));
+        }
+
+        private int GetAdjacentIndex(int index, int direction)
+        {
+            return (index + direction + entries.Count) % entries.Count;
+        }
+
+        private static bool IsInCategory(HologramEntry entry, string category)
+        {
+            return string.Equals(entry.Category, category, StringComparison.OrdinalIgnoreCase);
+        }
+
+        private bool IsUsable(HologramEntry entry)
+        {
+            return !unusableKeys.Contains(entry.Key);
         }
 
         private int IndexOf(string key)
@@ -76,6 +146,7 @@ namespace DaftAppleGames.HoloDisplays
             if (!ReferenceEquals(sessionEntries, PDAEncyclopedia.entries))
             {
                 sessionEntries = PDAEncyclopedia.entries;
+                unusableKeys.Clear();
                 PDAEncyclopedia.onAdd += OnEntryAdded;
                 Language.OnLanguageChanged -= MarkOutOfDate;
                 Language.OnLanguageChanged += MarkOutOfDate;
@@ -108,36 +179,16 @@ namespace DaftAppleGames.HoloDisplays
             Dictionary<string, PDAEncyclopedia.Entry>.Enumerator unlockedEntries = PDAEncyclopedia.GetEntries();
             while (unlockedEntries.MoveNext())
             {
-                if (!PDAEncyclopedia.GetEntryData(unlockedEntries.Current.Key, out PDAEncyclopedia.EntryData entryData) ||
-                    !IsInScope(entryData))
-                {
-                    continue;
-                }
-
-                if (TryCreateEntry(entryData, scannerTechTypes, out HologramEntry entry))
+                // Many entries are only text, and are left out because they have no prefab
+                if (PDAEncyclopedia.GetEntryData(unlockedEntries.Current.Key, out PDAEncyclopedia.EntryData entryData) &&
+                    TryCreateEntry(entryData, scannerTechTypes, out HologramEntry entry))
                 {
                     entries.Add(entry);
-                }
-                else
-                {
-                    ModDebugLog.LogDebug($"No model found for encyclopaedia entry '{entryData.key}'.");
                 }
             }
 
             entries.Sort(CompareEntries);
             ModDebugLog.LogDebug($"Hologram catalogue built with {entries.Count} entries.");
-        }
-
-        private static bool IsInScope(PDAEncyclopedia.EntryData entryData)
-        {
-            if (VehicleKeys.Contains(entryData.key))
-            {
-                return true;
-            }
-
-            return entryData.path.StartsWith(CreaturesPath, StringComparison.OrdinalIgnoreCase) &&
-                   !entryData.path.StartsWith(RemainsPath, StringComparison.OrdinalIgnoreCase) &&
-                   !string.Equals(entryData.key, StalkerToothKey, StringComparison.OrdinalIgnoreCase);
         }
 
         private static bool TryCreateEntry(PDAEncyclopedia.EntryData entryData,
@@ -157,7 +208,9 @@ namespace DaftAppleGames.HoloDisplays
                 // The adult has no prefab
                 techType = TechType.SeaEmperorJuvenile;
             }
-            else if (!scannerTechTypes.TryGetValue(entryData.key, out techType))
+            // Some objects can't be scanned, but their entry has the same name as their TechType
+            else if (!scannerTechTypes.TryGetValue(entryData.key, out techType) &&
+                     !(TechTypeExtensions.FromString(entryData.key, out techType, true) && HasPrefab(techType)))
             {
                 return false;
             }
@@ -168,8 +221,34 @@ namespace DaftAppleGames.HoloDisplays
             }
 
             string name = Language.main.Get($"Ency_{entryData.key}");
-            entry = new HologramEntry(entryData.key, entryData.path, name, techType, modelPath);
+            string category = GetCategory(entryData.path);
+            string categoryName = Language.main.Get(GetCategoryNameKey(category));
+            entry = new HologramEntry(entryData.key, category, categoryName, name, techType, modelPath);
             return true;
+        }
+
+        /// <summary>
+        /// Returns the category for an encyclopaedia path. The three kinds of flora share one,
+        /// and power goes with the habitats.
+        /// </summary>
+        private static string GetCategory(string path)
+        {
+            if (path.StartsWith($"{FloraPath}/", StringComparison.OrdinalIgnoreCase))
+            {
+                return FloraPath;
+            }
+
+            return string.Equals(path, PowerPath, StringComparison.OrdinalIgnoreCase) ? HabitatsPath : path;
+        }
+
+        /// <summary>
+        /// Returns the localisation key for a category's name. The game calls the alien objects "Scan Data".
+        /// </summary>
+        private static string GetCategoryNameKey(string category)
+        {
+            return string.Equals(category, AlienScanPath, StringComparison.OrdinalIgnoreCase)
+                ? AlienArtefactsNameKey
+                : $"EncyPath_{category}";
         }
 
         /// <summary>
@@ -196,16 +275,26 @@ namespace DaftAppleGames.HoloDisplays
                 }
 
                 TechType techType = fragments ? scannerEntry.blueprint : scannerEntry.key;
-                if (!string.IsNullOrEmpty(CraftData.GetClassIdForTechType(techType)))
+                if (HasPrefab(techType))
                 {
                     techTypes.Add(scannerEntry.encyclopedia, techType);
                 }
             }
         }
 
+        private static bool HasPrefab(TechType techType)
+        {
+            return !string.IsNullOrEmpty(CraftData.GetClassIdForTechType(techType));
+        }
+
         private static int CompareEntries(HologramEntry first, HologramEntry second)
         {
-            int result = string.Compare(first.Category, second.Category, StringComparison.OrdinalIgnoreCase);
+            int result = string.Compare(first.CategoryName, second.CategoryName, StringComparison.CurrentCultureIgnoreCase);
+            if (result == 0)
+            {
+                // Keeps categories apart if two have the same name
+                result = string.Compare(first.Category, second.Category, StringComparison.OrdinalIgnoreCase);
+            }
             return result != 0
                 ? result
                 : string.Compare(first.Name, second.Name, StringComparison.CurrentCultureIgnoreCase);

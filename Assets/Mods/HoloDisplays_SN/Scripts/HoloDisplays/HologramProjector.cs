@@ -1,3 +1,4 @@
+using System;
 using DaftAppleGames.ModTools.Extensions;
 using Sirenix.OdinInspector;
 using UnityEngine;
@@ -18,6 +19,11 @@ namespace DaftAppleGames.HoloDisplays
         private int latestRequest;
         private float fittedScale;
         private float scale = 1f;
+
+        /// <summary>
+        /// Raised when the requested entry turns out to have nothing to show
+        /// </summary>
+        internal event Action HologramUnavailable;
 
         /// <summary>
         /// Degrees per second. Positive turns right (clockwise from above), negative turns left.
@@ -78,6 +84,7 @@ namespace DaftAppleGames.HoloDisplays
             ClearHologram();
             if (template is null)
             {
+                HologramUnavailable?.Invoke();
                 return;
             }
 

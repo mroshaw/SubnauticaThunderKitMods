@@ -19,6 +19,8 @@ namespace DaftAppleGames.HoloDisplays
 
         private static PrefabInfo info;
 
+        internal static TechType TechType => info.TechType;
+
         /// <summary>
         /// Registers the Holo Display. Its name and description come from the localisation files.
         /// </summary>

@@ -8,14 +8,17 @@ namespace DaftAppleGames.HoloDisplays
     /// </summary>
     public class HologramConsoleLift : MonoBehaviour
     {
+        // A little more than the gap that the game keeps between the player and a wall, in metres
+        private const float PlayerClearance = 0.1f;
+
         [BoxGroup("Components")] [Tooltip("The lower part of the console, which slides into the base")]
         [Required] [SerializeField] private Transform stand;
         [BoxGroup("Components")] [Tooltip("The upper part of the console, with the screen")]
         [Required] [SerializeField] private Transform head;
         [BoxGroup("Components")] [Tooltip("The screen's name and buttons, which move with the head")]
         [Required] [SerializeField] private Transform screen;
-        [BoxGroup("Components")] [Tooltip("Turned off while the console moves, so that they can't push the player")]
-        [SerializeField] private Collider[] movingColliders;
+        [BoxGroup("Components")] [Tooltip("Turned off while the console moves, and until the player is clear, so that they can't push the player")]
+        [SerializeField] private MeshCollider[] movingColliders;
         [BoxGroup("Components")] [Required] [SerializeField] private HologramConsole console;
         [BoxGroup("Components")] [Required] [SerializeField] private HologramConsoleInput consoleInput;
         [BoxGroup("Components")] [Required] [SerializeField] private HologramConsoleClickTarget clickTarget;
@@ -43,6 +46,7 @@ namespace DaftAppleGames.HoloDisplays
 
         private bool isPowered;
         private bool isRaiseRequested;
+        private bool areCollidersWaiting;
         private float raisedAmount;
         private float idleTime;
 
@@ -75,6 +79,11 @@ namespace DaftAppleGames.HoloDisplays
             {
                 UpdateIdleTime();
             }
+
+            if (areCollidersWaiting)
+            {
+                EnableClearColliders();
+            }
         }
 
         /// <summary>
@@ -104,7 +113,8 @@ namespace DaftAppleGames.HoloDisplays
             console.SetButtonsActive(false);
             raisedAmount = Mathf.MoveTowards(raisedAmount, targetAmount, Time.deltaTime / moveDuration);
             ApplyPose();
-            SetCollidersEnabled(raisedAmount == targetAmount);
+            SetCollidersEnabled(false);
+            areCollidersWaiting = raisedAmount == targetAmount;
 
             if (raisedAmount == 1f)
             {
@@ -142,6 +152,7 @@ namespace DaftAppleGames.HoloDisplays
             raisedAmount = 0f;
             console.SetButtonsActive(false);
             SetCollidersEnabled(true);
+            areCollidersWaiting = false;
             ApplyPose();
         }
 
@@ -169,6 +180,34 @@ namespace DaftAppleGames.HoloDisplays
 
             // The screen can't be a child of the head, because it would then appear in the build ghost
             screen.SetPositionAndRotation(head.TransformPoint(screenPositionOnHead), head.rotation * screenRotationOnHead);
+        }
+
+        /// <summary>
+        /// Turns on each collider that the player isn't touching. The game pushes the player out of any that they are inside.
+        /// </summary>
+        private void EnableClearColliders()
+        {
+            areCollidersWaiting = false;
+            foreach (MeshCollider movingCollider in movingColliders)
+            {
+                if (movingCollider.enabled)
+                {
+                    continue;
+                }
+
+                movingCollider.enabled = !IsPlayerTouching(movingCollider);
+                areCollidersWaiting |= !movingCollider.enabled;
+            }
+        }
+
+        private static bool IsPlayerTouching(MeshCollider movingCollider)
+        {
+            // A collider that is off has no bounds of its own, so use its mesh's
+            Transform colliderTransform = movingCollider.transform;
+            Bounds bounds = movingCollider.sharedMesh.bounds;
+            Vector3 halfSize = Vector3.Scale(bounds.extents, colliderTransform.lossyScale) + Vector3.one * PlayerClearance;
+            return Physics.CheckBox(colliderTransform.TransformPoint(bounds.center), halfSize, colliderTransform.rotation,
+                1 << LayerID.Player, QueryTriggerInteraction.Ignore);
         }
 
         private void SetCollidersEnabled(bool isEnabled)

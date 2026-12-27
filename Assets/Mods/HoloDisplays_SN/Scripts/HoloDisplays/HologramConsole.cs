@@ -17,14 +17,19 @@ namespace DaftAppleGames.HoloDisplays
         [BoxGroup("UI")] [Required] [SerializeField] private GameObject screen;
         [BoxGroup("UI")] [Tooltip("Lets the screen respond to the pointer")]
         [Required] [SerializeField] private CanvasGroup screenGroup;
-        [BoxGroup("UI")] [SerializeField] private TextMeshProUGUI objectNameText;
-        [BoxGroup("UI")] [SerializeField] private Button previousObjectButton;
-        [BoxGroup("UI")] [SerializeField] private Button nextObjectButton;
-        [BoxGroup("UI")] [SerializeField] private Button decreaseRotationSpeedButton;
-        [BoxGroup("UI")] [SerializeField] private Button increaseRotationSpeedButton;
-        [BoxGroup("UI")] [SerializeField] private Button decreaseScaleButton;
-        [BoxGroup("UI")] [SerializeField] private Button increaseScaleButton;
+        [BoxGroup("UI")] [Required] [SerializeField] private TextMeshProUGUI categoryText;
+        [BoxGroup("UI")] [Required] [SerializeField] private Button previousCategoryButton;
+        [BoxGroup("UI")] [Required] [SerializeField] private Button nextCategoryButton;
+        [BoxGroup("UI")] [Required] [SerializeField] private TextMeshProUGUI objectNameText;
+        [BoxGroup("UI")] [Required] [SerializeField] private Button previousObjectButton;
+        [BoxGroup("UI")] [Required] [SerializeField] private Button nextObjectButton;
+        [BoxGroup("UI")] [Required] [SerializeField] private Button decreaseRotationSpeedButton;
+        [BoxGroup("UI")] [Required] [SerializeField] private Button increaseRotationSpeedButton;
+        [BoxGroup("UI")] [Required] [SerializeField] private Button decreaseScaleButton;
+        [BoxGroup("UI")] [Required] [SerializeField] private Button increaseScaleButton;
 
+        internal event Action PreviousCategoryPressed;
+        internal event Action NextCategoryPressed;
         internal event Action PreviousObjectPressed;
         internal event Action NextObjectPressed;
         internal event Action DecreaseSpeedPressed;
@@ -34,6 +39,8 @@ namespace DaftAppleGames.HoloDisplays
 
         private void OnEnable()
         {
+            previousCategoryButton.onClick.AddListener(PreviousCategory);
+            nextCategoryButton.onClick.AddListener(NextCategory);
             previousObjectButton.onClick.AddListener(PreviousObject);
             nextObjectButton.onClick.AddListener(NextObject);
             decreaseRotationSpeedButton.onClick.AddListener(DecreaseRotationSpeed);
@@ -44,6 +51,8 @@ namespace DaftAppleGames.HoloDisplays
 
         private void OnDisable()
         {
+            previousCategoryButton.onClick.RemoveListener(PreviousCategory);
+            nextCategoryButton.onClick.RemoveListener(NextCategory);
             previousObjectButton.onClick.RemoveListener(PreviousObject);
             nextObjectButton.onClick.RemoveListener(NextObject);
             decreaseRotationSpeedButton.onClick.RemoveListener(DecreaseRotationSpeed);
@@ -61,11 +70,13 @@ namespace DaftAppleGames.HoloDisplays
         }
 
         /// <summary>
-        /// Shows or hides the buttons. While they are hidden, the screen still shows the object's name but can't be used.
+        /// Shows or hides the buttons. While they are hidden, the screen still shows the category and object names but can't be used.
         /// </summary>
         internal void SetButtonsActive(bool isActive)
         {
             screenGroup.blocksRaycasts = isActive;
+            previousCategoryButton.gameObject.SetActive(isActive);
+            nextCategoryButton.gameObject.SetActive(isActive);
             previousObjectButton.gameObject.SetActive(isActive);
             nextObjectButton.gameObject.SetActive(isActive);
             decreaseRotationSpeedButton.gameObject.SetActive(isActive);
@@ -87,7 +98,7 @@ namespace DaftAppleGames.HoloDisplays
         }
 
         /// <summary>
-        /// Shows the name of the selected object, or a message if it is null because none are available
+        /// Shows the category and name of the selected object, or a message if it is null because none are available
         /// </summary>
         internal void ShowObject(HologramEntry entry)
         {
@@ -95,6 +106,16 @@ namespace DaftAppleGames.HoloDisplays
             objectNameText.text = isAvailable ? entry.Name : Language.main.Get(NoObjectsTextKey);
             previousObjectButton.interactable = isAvailable;
             nextObjectButton.interactable = isAvailable;
+            categoryText.text = isAvailable ? entry.CategoryName : string.Empty;
+        }
+
+        /// <summary>
+        /// Disables the category buttons when there is no other category to change to
+        /// </summary>
+        internal void SetCategoryButtons(bool canChange)
+        {
+            previousCategoryButton.interactable = canChange;
+            nextCategoryButton.interactable = canChange;
         }
 
         /// <summary>
@@ -135,6 +156,16 @@ namespace DaftAppleGames.HoloDisplays
             DecreaseScalePressed?.Invoke();
         }
 
+        private void NextCategory()
+        {
+            NextCategoryPressed?.Invoke();
+        }
+
+        private void PreviousCategory()
+        {
+            PreviousCategoryPressed?.Invoke();
+        }
+
         private void NextObject()
         {
             NextObjectPressed?.Invoke();
@@ -146,18 +177,6 @@ namespace DaftAppleGames.HoloDisplays
         }
 
 #if UNITY_EDITOR
-        [Button("Prev Model")]
-        private void PrevModel()
-        {
-            PreviousObject();
-        }
-        
-        [Button("Next Model")]
-        private void NextModel()
-        {
-            NextObject();
-        }
-        
         [Button("Inc Rotation")]
         private void IncRotation()
         {

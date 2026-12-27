@@ -331,12 +331,12 @@ MonoBehaviour:
       minor: 0
       patch: 0
     currentPublishedVersion:
-      major: 0
+      major: 1
       minor: 0
       patch: 0
     publishingSites: -1
     nexusMods:
-      fileGroupId: 
+      fileGroupId: 4960687239386
       gameScopedModId: 4660
       gameDomain: subnautica
       displayName: HoloDisplays_SN

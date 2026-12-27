@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Collections;
 using Nautilus.Assets;
 using Nautilus.Assets.Gadgets;
 using Nautilus.Assets.PrefabTemplates;
@@ -25,7 +26,7 @@ namespace DaftAppleGames.MoreAquariums
             PrefabTemplate aquariumTemplate = new CloneTemplate(aquariumPrefab.Info, CloneTechType)
             {
                 // Reconfigure the prefab, once it's been created
-                ModifyPrefab = go => ConfigurePrefab(go, prefabAssetName, postConfigAction)
+                ModifyPrefabAsync = go => ConfigurePrefabAsync(go, prefabAssetName, postConfigAction)
             };
             
             // Set the recipe, unlock and register
@@ -42,7 +43,7 @@ namespace DaftAppleGames.MoreAquariums
         /// <summary>
         /// Configure the new prefab, using the new model asset
         /// </summary>
-        private static void ConfigurePrefab(GameObject prefabGameObject, string prefabAssetName, Action<GameObject> postConfigAction = null)
+        private static IEnumerator ConfigurePrefabAsync(GameObject prefabGameObject, string prefabAssetName, Action<GameObject> postConfigAction = null)
         {
             // Get new model from the asset bundle
             GameObject configurationInstance =
@@ -52,7 +53,7 @@ namespace DaftAppleGames.MoreAquariums
             {
                 ModDebugLog.LogError(
                     $"Could not load Aquarium configuration prefab '{prefabAssetName}'.");
-                return;
+                yield break;
             }
 
             try
@@ -65,8 +66,11 @@ namespace DaftAppleGames.MoreAquariums
                     ModDebugLog.LogError(
                         $"Aquarium configuration prefab '{prefabAssetName}' has no " +
                         $"RoomAquariumConfigurator component.");
-                    return;
+                    yield break;
                 }
+
+                // Wait for any game assets the configurator needs
+                yield return configurator.LoadGameAssetsAsync();
 
                 configurator.ConfigureAquariumPrefab(prefabGameObject, postConfigAction);
             }

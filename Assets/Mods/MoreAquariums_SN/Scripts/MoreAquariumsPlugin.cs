@@ -48,6 +48,8 @@ namespace DaftAppleGames.MoreAquariums
             CornerAquariumPrefab.Register();
             DeskAquariumPrefab.Register();
             SphericalAquariumPrefab.Register();
+            PeeperAquariumPrefab.Register();
+            CyclopsAquariumPrefab.Register();
             ObservatoryAquariumPrefab.Register();
             
             // Patch in our MOD

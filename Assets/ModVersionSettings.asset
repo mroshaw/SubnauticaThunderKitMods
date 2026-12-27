@@ -49,12 +49,12 @@ MonoBehaviour:
     manifest: {fileID: 11400000, guid: 2902aab298b6abf48bd6fddb3e14f092, type: 2}
     version:
       major: 1
-      minor: 0
-      patch: 6
+      minor: 1
+      patch: 0
     currentPublishedVersion:
       major: 1
-      minor: 0
-      patch: 6
+      minor: 1
+      patch: 0
     publishingSites: -1
     nexusMods:
       fileGroupId: 7895037
@@ -142,12 +142,12 @@ MonoBehaviour:
     manifest: {fileID: 11400000, guid: 87fefca873535b841bb06e2482f7d0a4, type: 2}
     version:
       major: 1
-      minor: 6
-      patch: 3
+      minor: 7
+      patch: 0
     currentPublishedVersion:
       major: 1
-      minor: 6
-      patch: 3
+      minor: 7
+      patch: 0
     publishingSites: -1
     nexusMods:
       fileGroupId: 2428891
@@ -235,13 +235,13 @@ MonoBehaviour:
     manifest: {fileID: 11400000, guid: 1046126c490d7384799f2de26323218c, type: 2}
     version:
       major: 2
-      minor: 12
-      patch: 3
+      minor: 14
+      patch: 0
     currentPublishedVersion:
       major: 2
-      minor: 12
-      patch: 3
-    publishingSites: -1
+      minor: 13
+      patch: 0
+    publishingSites: 2
     nexusMods:
       fileGroupId: 2083597
       gameScopedModId: 1373
@@ -310,6 +310,37 @@ MonoBehaviour:
       gameDomain: subnautica
       displayName: VehicleEnhancements_SN
       description: 
+      fileCategory: main
+      archiveExistingVersion: 1
+      updateModVersion: 1
+      primaryModManagerDownload: 1
+      allowModManagerDownload: 1
+      showRequirementsPopup: 1
+    gitHub:
+      tagNameTemplate: '{archiveName}-v{version}'
+      releaseTitleTemplate: '{displayName} v{version}'
+      targetCommitish: 
+      draft: 0
+      prerelease: 0
+      generateReleaseNotes: 0
+  - name: Holo Displays SN
+    pluginScript: {fileID: 11500000, guid: 7bd867ddebe33774faee31a938bb8cc6, type: 3}
+    manifest: {fileID: 11400000, guid: 827650783cd96444ab2cbbc2b233836b, type: 2}
+    version:
+      major: 1
+      minor: 0
+      patch: 0
+    currentPublishedVersion:
+      major: 0
+      minor: 0
+      patch: 0
+    publishingSites: -1
+    nexusMods:
+      fileGroupId: 
+      gameScopedModId: 4660
+      gameDomain: subnautica
+      displayName: HoloDisplays_SN
+      description: Main mod file
       fileCategory: main
       archiveExistingVersion: 1
       updateModVersion: 1

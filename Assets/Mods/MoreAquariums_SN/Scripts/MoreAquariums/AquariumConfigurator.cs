@@ -785,7 +785,7 @@ namespace DaftAppleGames.MoreAquariums
         /// <summary>
         /// Finds the runtime equivalent of an authored source object.
         /// </summary>
-        private static GameObject FindInstantiatedObject(GameObject sourceObject,
+        protected static GameObject FindInstantiatedObject(GameObject sourceObject,
             Dictionary<GameObject, GameObject> instantiatedObjects)
         {
             if (!sourceObject)

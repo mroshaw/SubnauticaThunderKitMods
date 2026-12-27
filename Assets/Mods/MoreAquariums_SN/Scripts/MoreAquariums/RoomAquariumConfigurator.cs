@@ -1,4 +1,5 @@
 using System;
+using System.Collections;
 using System.Collections.Generic;
 using Nautilus.Utility;
 using Sirenix.OdinInspector;
@@ -28,6 +29,14 @@ namespace DaftAppleGames.MoreAquariums
         [BoxGroup("Fish")] [SerializeField] private Animator animator1;
         [BoxGroup("Fish")] [SerializeField] private Animator animator2;
         
+        /// <summary>
+        /// Loads any game assets that must be available before the prefab is configured
+        /// </summary>
+        internal virtual IEnumerator LoadGameAssetsAsync()
+        {
+            yield break;
+        }
+
         /// <summary>
         /// Takes the "vanilla" aquarium prefab, and reconfigures it as the new aquarium 
         /// </summary>
@@ -134,7 +143,7 @@ namespace DaftAppleGames.MoreAquariums
         /// <summary>
         /// Apply appropriate changes to meshes or game model 
         /// </summary>
-        private void ConfigureMeshes(GameObject vanillaAquariumGo, GameObject aquariumModel,
+        protected virtual void ConfigureMeshes(GameObject vanillaAquariumGo, GameObject aquariumModel,
             Dictionary<GameObject, GameObject> instantiatedObjects)
         {
             if (replaceExistingModel)

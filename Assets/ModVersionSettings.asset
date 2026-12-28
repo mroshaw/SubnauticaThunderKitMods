@@ -164,7 +164,7 @@ MonoBehaviour:
       major: 1
       minor: 0
       patch: 0
-    changeLogForNextPublish: 
+    changeLogForNextPublish: Improved fabricator icon (rendered with better lighting)
     publishingSites: -1
     nexusMods:
       fileGroupId: 4960687239386

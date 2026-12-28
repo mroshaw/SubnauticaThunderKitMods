@@ -1,8 +1,7 @@
 [center][size=6][color=#4DD8FF][b]Save My Eyes: Ultimate Edition SN[/b][/color][/size]
 [size=4]Settings and toggles for players with photosensitivity and light sensitivity.[/size][/center]
-
+[img]https://staticdelivery.nexusmods.com/mods/1155/images/4297/4297-1792935051-510334511.png[/img]
 This mod is a combination and continuation of the excellent "Save My Eyes" series of mods produced by author [b]kelsarhu[/b]. It is with the explicit permission of [b]kelsarhu[/b] that I've reproduced and enhanced functionality from their original mods to create this new "Ultimate Edition"!
-
 [quote][b][color=#FFB84D]IMPORTANT![/color][/b] This is a [b]PRE-RELEASE/BETA/EARLY ACCESS[/b] version of the mod, and I'm looking for your help testing its features to make sure they work for you. If you suffer from light sensitivity or photosensitivity, please do give the mod a go and let me know if it improves your enjoyment of the game. If something doesn't work right, or there are scenarios or settings that you think could be added to help, then please let me know via a [url=https://www.nexusmods.com/subnautica/mods/4297?tab=bugs]bug report[/url] or a [url=https://www.nexusmods.com/subnautica/mods/4297?tab=posts]post[/url]. I'll aim to address all feedback and, once I'm confident in the scope and focus of the functionality, I'll remove this disclaimer and use what's been created as a basis for a Below Zero version of the mod.[/quote]
 [size=5][color=#4DD8FF][b]Features (beta/early access)[/b][/color][/size]
 The mod reduces selected visual effects for players with photosensitivity or light sensitivity. It supports the following, with various settings for lights, particles and emissive materials:

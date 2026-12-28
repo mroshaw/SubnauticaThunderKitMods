@@ -158,16 +158,16 @@ MonoBehaviour:
     manifest: {fileID: 11400000, guid: 827650783cd96444ab2cbbc2b233836b, type: 2}
     version:
       major: 1
-      minor: 0
-      patch: 1
+      minor: 1
+      patch: 0
     currentPublishedVersion:
       major: 1
-      minor: 0
+      minor: 1
       patch: 0
-    changeLogForNextPublish: Improved fabricator icon (rendered with better lighting)
+    changeLogForNextPublish: 
     publishingSites: -1
     nexusMods:
-      fileGroupId: 4960687239386
+      fileGroupId: 8723361
       gameScopedModId: 4660
       gameDomain: subnautica
       displayName: HoloDisplays_SN

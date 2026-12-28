@@ -2993,6 +2993,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   console: {fileID: 5317242199938543481}
+  settingsScreen: {fileID: 0}
   consoleLift: {fileID: 4329062724743550009}
   projector: {fileID: 4329062724743550100}
   powerConsumer: {fileID: 4329062724743550101}
@@ -3004,6 +3005,14 @@ MonoBehaviour:
   maxScale: 1.5
   minScale: 0.5
   scaleStep: 0.1
+  defaultOpacity: 80
+  maxOpacity: 100
+  minOpacity: 0
+  opacityStep: 5
+  defaultBrightness: 100
+  maxBrightness: 200
+  minBrightness: 20
+  brightnessStep: 5
 --- !u!222 &4329062724743550368
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -4329,6 +4338,8 @@ MonoBehaviour:
   increaseRotationSpeedButton: {fileID: 171523629}
   decreaseScaleButton: {fileID: 0}
   increaseScaleButton: {fileID: 0}
+  settingsButton: {fileID: 0}
+  settingsScreen: {fileID: 0}
 --- !u!1 &4395926233017599003
 GameObject:
   m_ObjectHideFlags: 0
@@ -5360,6 +5371,8 @@ MonoBehaviour:
   increaseRotationSpeedButton: {fileID: 868591892249991064}
   decreaseScaleButton: {fileID: 4329062724743550418}
   increaseScaleButton: {fileID: 4329062724743550374}
+  settingsButton: {fileID: 0}
+  settingsScreen: {fileID: 0}
 --- !u!224 &5504101785085983696
 RectTransform:
   m_ObjectHideFlags: 0

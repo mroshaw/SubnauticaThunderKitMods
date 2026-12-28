@@ -25,6 +25,7 @@ Click the control panel and it rises up, ready to use. When you're finished, it 
 - **Object:** browse by category, then step through everything in it
 - **Rotation:** spin left or right, faster or slower, or stop it completely
 - **Scale:** shrink the hologram to half size, or grow it by half again
+- **Colour, opacity and brightness:** click the cog to choose from six colours, and to set how solid and how bright the hologram looks. **Apply to all** copies these to every other display
 
 The control panel UI is available in **English, French, German and Spanish**, with more translations to come.
 
@@ -47,7 +48,7 @@ Go into Options > Mods, where you can tweak some settings:
 
 ## Playing Below Zero?
 
-Holo Displays is coming soon for Below Zero!
+Holo Displays is also available for [Below Zero](https://www.nexusmods.com/subnauticabelowzero/mods/807)!
 
 ## Source Code
 

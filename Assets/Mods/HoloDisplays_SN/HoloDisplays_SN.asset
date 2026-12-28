@@ -53,7 +53,7 @@ MonoBehaviour:
   Author: Daft Apple Games
   Name: HoloDisplays_SN
   Description: Adds rotatic hologrpahic displays of in-game objects
-  Version: 1.0.1
+  Version: 1.1.0
   Dependencies: []
 --- !u!114 &11400000
 MonoBehaviour:

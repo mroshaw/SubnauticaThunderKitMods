@@ -27,6 +27,8 @@ namespace DaftAppleGames.HoloDisplays
         [BoxGroup("UI")] [Required] [SerializeField] private Button increaseRotationSpeedButton;
         [BoxGroup("UI")] [Required] [SerializeField] private Button decreaseScaleButton;
         [BoxGroup("UI")] [Required] [SerializeField] private Button increaseScaleButton;
+        [BoxGroup("UI")] [Required] [SerializeField] private Button settingsButton;
+        [BoxGroup("UI")] [Required] [SerializeField] private HologramSettingsScreen settingsScreen;
 
         internal event Action PreviousCategoryPressed;
         internal event Action NextCategoryPressed;
@@ -47,6 +49,8 @@ namespace DaftAppleGames.HoloDisplays
             increaseRotationSpeedButton.onClick.AddListener(IncreaseRotationSpeed);
             decreaseScaleButton.onClick.AddListener(DecreaseScale);
             increaseScaleButton.onClick.AddListener(IncreaseScale);
+            settingsButton.onClick.AddListener(OpenSettings);
+            settingsScreen.OkayPressed += CloseSettings;
         }
 
         private void OnDisable()
@@ -59,6 +63,8 @@ namespace DaftAppleGames.HoloDisplays
             increaseRotationSpeedButton.onClick.RemoveListener(IncreaseRotationSpeed);
             decreaseScaleButton.onClick.RemoveListener(DecreaseScale);
             increaseScaleButton.onClick.RemoveListener(IncreaseScale);
+            settingsButton.onClick.RemoveListener(OpenSettings);
+            settingsScreen.OkayPressed -= CloseSettings;
         }
 
         /// <summary>
@@ -71,9 +77,11 @@ namespace DaftAppleGames.HoloDisplays
 
         /// <summary>
         /// Shows or hides the buttons. While they are hidden, the screen still shows the category and object names but can't be used.
+        /// Either way, it goes back to the main screen if the settings were open.
         /// </summary>
         internal void SetButtonsActive(bool isActive)
         {
+            CloseSettings();
             screenGroup.blocksRaycasts = isActive;
             previousCategoryButton.gameObject.SetActive(isActive);
             nextCategoryButton.gameObject.SetActive(isActive);
@@ -83,6 +91,7 @@ namespace DaftAppleGames.HoloDisplays
             increaseRotationSpeedButton.gameObject.SetActive(isActive);
             decreaseScaleButton.gameObject.SetActive(isActive);
             increaseScaleButton.gameObject.SetActive(isActive);
+            settingsButton.gameObject.SetActive(isActive);
         }
 
         /// <summary>
@@ -134,6 +143,22 @@ namespace DaftAppleGames.HoloDisplays
         {
             decreaseScaleButton.interactable = canDecrease;
             increaseScaleButton.interactable = canIncrease;
+        }
+
+        private void OpenSettings()
+        {
+            SetSettingsOpen(true);
+        }
+
+        private void CloseSettings()
+        {
+            SetSettingsOpen(false);
+        }
+
+        private void SetSettingsOpen(bool isOpen)
+        {
+            screenGroup.gameObject.SetActive(!isOpen);
+            settingsScreen.gameObject.SetActive(isOpen);
         }
 
         private void IncreaseRotationSpeed()

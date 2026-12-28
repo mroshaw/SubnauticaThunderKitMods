@@ -1,0 +1,93 @@
+[center][size=6][color=#4DD8FF][b]Subnautica Pets 2 SN[/b][/color][/size]
+[size=4]A companion for life in your undersea base.[/size][/center]
+
+[quote]The Alterra Corporation may be known for their monopoly of the weapons trade during The Expansion, but what they desire more than profit is control. Control of the weapons markets, control of their devoted employees, control of the very environments in which they operate.
+
+Ever on the lookout for opportunity, Alterra executives devised a secret mission: the scientific crew of the Aurora were to tame and weaponise the native creatures of 4546B. These innocent beasts were to be transformed into formidable weapons, ready to march into battle as foot soldiers of the highest bidder.
+
+However, fate had different plans. The Aurora met a tragic demise, thwarting the realisation of this ambitious goal. In the explosive aftermath, strewn across the wreckage of the stricken vessel, cloning equipment lies broken, the mission unfulfilled.
+
+Ever enterprising, you see not waste but untapped potential. While these creatures may be useless as weapons to you, they hold the promise of companionship and hope in troubled times.[/quote]
+Welcome to Subnautica Pets 2! This mod adds all new gameplay features, letting you collect, create and care for your very own pets.
+
+[quote][b][color=#FFB84D]REALLY IMPORTANT![/color][/b] Because the mod spawns new collectable resources, [b]you must start the mod in a new game[/b]. I'm really sorry, but this is a limitation of the Subnautica spawning system, where resources are spawned and persisted during gameplay.[/quote]
+[size=5][color=#4DD8FF][b]Features[/b][/color][/size]
+[list]
+[*][b]New items to collect.[/b] Collect enough, and perhaps you can have a companion for life in your undersea bases.[/*]
+[*][b]All new base modules.[/b] Build base modules to create and manage your pets.[/*]
+[*][b]All new databank entries and lore.[/b][/*]
+[*][b]"Creative" and "Adventure" modes.[/b] Play the long game or jump straight in, it's up to you![/*]
+[*][b]Pets that live in your base.[/b] Spawn them in any indoor location, above ground or underwater, and watch the little critters scurry around, walking, jumping and sleeping.[/*]
+[*][b]Pets that react to you.[/b] Approach your pet to interact and watch its reaction. Left-click a pet to play a random animation.[/*]
+[*][b]Pets that stay with you.[/b] Pet names and locations are saved when you save your game, so they'll always be there to welcome you back at base.[/*]
+[/list]
+The mod is available in [b]English, French, Polish, Russian and Spanish[/b], with many more translations to come.
+
+[size=5][color=#4DD8FF][b]Which pets can you have?[/b][/color][/size]
+[list]
+[*][b]Four snugglesome pets:[/b] Crab Squid, Alien Robot, Blood Crawler and Cave Crawler.[/*]
+[*][b]Six NEW bonus pets:[/b] Cat, Dog, Rabbit, Snow Fox, Walrus and Seal. Enable these with the "Bonus Pets" mod option.[/*]
+[/list]
+[size=5][color=#4DD8FF][b]How to play[/b][/color][/size]
+With this new Subnautica Pets mod, I've rebuilt from the ground up, introducing "lore-friendly" gameplay around the "Pets" concept. The mod is ideally played "as is", with discovery playing a part in getting the most out of it. As such, I recommend you play the mod in "Adventure" mode! When it comes to collecting resources, don't forget the Scanner Room and Scanner Room Chip. Scanning for resources is your friend!
+
+That said, if you're in the end game and just want to enjoy having some beasties running around your base, you can enable "Creative" mode in the mod options to unlock everything. All you need then is titanium, and you can explore all the mod has to offer.
+
+Note that the bonus pets don't require DNA, and are not a part of the "Adventure" lore-friendly experience.
+
+Unlike previous versions, there are no keyboard shortcuts. All mod functionality is built into the game.
+
+[size=5][color=#4DD8FF][b]Spoilers[/b][/color][/size]
+This new version of the Pets mod has been created to make the experience more "organic", with discovery and task/reward-focused gameplay, rather than "instant access" to pets. If you want to get straight to spawning pets, you can find spoilers on how it all works [url=https://github.com/mroshaw/SubnauticaThunderKitMods/blob/main/Assets/Mods/SubnauticaPets2_SN/README.md]here[/url], or simply enable "Creative" mode, save, quit, reload, and enjoy!
+
+You can also spawn DNA via the console using the standard "item" command. Just use these item names in your command:
+[list]
+[*]AlienRobotPetDna[/*]
+[*]BloodCrawlerPetDna[/*]
+[*]CaveCrawlerPetDna[/*]
+[*]CrabSquidPetDna[/*]
+[*]CatPetDna[/*]
+[/list]
+[size=5][color=#4DD8FF][b]Installation and Dependencies[/b][/color][/size]
+[quote][b][color=#FFB84D]IMPORTANT![/color][/b] This mod needs the latest versions of [url=https://www.nexusmods.com/subnautica/mods/1108]BepInEx[/url] and [url=https://www.nexusmods.com/subnautica/mods/1262]Nautilus[/url], and only works with the 2025 patch and later game versions.[/quote]
+[list]
+[*][b]With Vortex:[/b] use the latest version of Vortex and the [url=https://www.nexusmods.com/site/mods/202]Subnautica Support extension[/url], then let Vortex do its thing.[/*]
+[*][b]Manual installation:[/b] unzip the mod into <gamefolder>\BepInEx.[/*]
+[/list]
+[quote][b][color=#FFB84D]UPGRADING?[/color][/b] You must uninstall earlier versions of Subnautica Pets and Subnautica Pets BZ! They are not compatible with this mod, and may cause problems and conflicts. I recommend that you use the "Kill All" feature of these earlier mods to remove all legacy pets before uninstalling![/quote]
+[size=5][color=#4DD8FF][b]Options[/b][/color][/size]
+Go into Options > Mods, where you can tweak some settings:
+[list]
+[*][b]Mod Mode:[/b] choose "Adventure" to discover everything as you play, or "Creative" to unlock everything straight away. Switching modes requires a restart of the game, but can be done mid-save.[/*]
+[*][b]Enable Bonus Pets:[/b] adds the Cat, Dog, Rabbit, Snow Fox, Walrus and Seal to the pets you can choose from.[/*]
+[*][b]Disable Moonpool Collider:[/b] enable this if you use the Vehicle Framework mod and have issues with custom vehicles being blocked at the Moonpool entrance.[/*]
+[*][b]Detailed logging:[/b] only enable this if you have an issue and want to provide useful logging when reporting a bug.[/*]
+[/list]
+[size=5][color=#4DD8FF][b]Help and Feedback[/b][/color][/size]
+If you have trouble with the mod, or have questions, thoughts or feedback regarding gameplay, please get in touch! The best way to do this is via the [url=https://discord.gg/UpWuWwq]Subnautica modding Discord[/url], which has two "help-and-support" channels that you can use. Tag me, MrOshaw-DaftAppleGames, with any request, and I'll try to respond as soon as I can. Alternatively, you can raise issues on my [url=https://github.com/mroshaw/SubnauticaMods/issues]GitHub repository[/url].
+
+If you can provide a log file, that helps immensely! You can do so by following these steps:
+[list=1]
+[*]In the main menu, click Options > Mods.[/*]
+[*]Under the Subnautica Pets menu, check the "Detailed logging" option.[/*]
+[*]Start the game and reproduce the issue.[/*]
+[*]Close the game.[/*]
+[*]Open Windows Explorer and navigate to: %LOCALAPPDATA%low\Unknown Worlds\Subnautica[/*]
+[*]Send me the Player.log file that you find there.[/*]
+[/list]
+[size=5][color=#4DD8FF][b]Playing Below Zero?[/b][/color][/size]
+Subnautica Pets 2 is also available for [url=https://www.nexusmods.com/subnauticabelowzero/mods/392]Below Zero[/url]!
+
+[size=5][color=#4DD8FF][b]Source Code[/b][/color][/size]
+All of my mods are open source, and you can find the full source code in my [url=https://github.com/mroshaw/SubnauticaThunderKitMods]Subnautica Mods GitHub Repository[/url].
+
+[size=5][color=#4DD8FF][b]Attribution[/b][/color][/size]
+[list]
+[*]Custom pet models and animation by [url=https://assetstore.unity.com/publishers/19311]Omabuarts Studio[/url]. You too can buy these awesome models here: [url=https://assetstore.unity.com/packages/3d/characters/animals/quirky-series-animals-mega-pack-vol-1-137259]Quirky Series - Animals Mega Pack Vol 1[/url].[/*]
+[*]Translations by XTXPRX (Polish), SamuramongeDev (Spanish), subscuba (Russian) and Shozutko (French).[/*]
+[*]Rabbit Squeaking and Sneezing (RabbitSqueak.wav) by kessir, from [url=https://freesound.org/s/385849/]freesound.org[/url]. License: Attribution 4.0.[/*]
+[*]alienbabycry.wav (PetDeath.wav) by xpoki, from [url=https://freesound.org/s/432735/]freesound.org[/url]. License: Attribution 3.0.[/*]
+[*]Generative AI (ChatGPT) was used to create the pet icon textures used in the mod.[/*]
+[/list]
+[size=5][color=#4DD8FF][b]Want to make your own mods for Subnautica?[/b][/color][/size]
+If you'd like to try making your own mods for the Subnautica games, why not start with my [url=https://mroshaw.github.io/Subnautica/]Beginner's Guide to Modding Subnautica[/url]? The guide covers all of the basics and includes a step-by-step walkthrough of your first mod!

@@ -1,0 +1,39 @@
+[center][size=6][color=#4DD8FF][b]Cuddlefish Recall SN[/b][/color][/size]
+[size=4]Lost your precious Cuddlefish? No problem![/size][/center]
+
+The Cuddlefish Recall mod is here to help! Bring all of your Cuddlefish to your location at the press of a button, and keep them safe and sound along the way.
+
+[youtube]4ehtZgnv6rE[/youtube]
+
+[size=5][color=#4DD8FF][b]Features[/b][/color][/size]
+[list]
+[*][b]Recall all of your spawned Cuddlefish[/b] to your location at the press of a button.[/*]
+[*][b]Teleport or swim:[/b] have your Cuddlefish appear instantly, or set them swimming naturally to their destination.[/*]
+[*][b]Track their progress:[/b] locations and distances are shown in the HUD while your Cuddlefish are being recalled.[/*]
+[*][b]Healthy Cuddlefish:[/b] the mod constantly tops up the health of all your Cuddlefish, just to keep them safe and sound![/*]
+[*][b]Tasty treats:[/b] feeding your Cuddlefish a treat fully restores its health.[/*]
+[/list]
+[size=5][color=#4DD8FF][b]How to use it[/b][/color][/size]
+You can recall your Cuddlefish using the keyboard or a controller:
+[list]
+[*][b]Recall your Cuddlefish:[/b] hold Ctrl and press the recall key or button. The default key is "R".[/*]
+[*][b]Cancel all active recalls:[/b] hold Shift and Ctrl, and press the recall key or button.[/*]
+[/list]
+There is no controller button set by default. You can change the key and controller bindings in the Options > Mod Input menu.
+
+[size=5][color=#4DD8FF][b]Options[/b][/color][/size]
+Go into Options > Mods, where you can tweak some settings:
+[list]
+[*][b]Recall Method:[/b] choose whether your Cuddlefish teleport to you instantly, or swim to you naturally.[/*]
+[/list]
+[size=5][color=#4DD8FF][b]Installation and Dependencies[/b][/color][/size]
+[quote][b][color=#FFB84D]IMPORTANT![/color][/b] This mod needs the latest versions of [url=https://www.nexusmods.com/subnautica/mods/1108]BepInEx[/url] and [url=https://www.nexusmods.com/subnautica/mods/1262]Nautilus[/url], and only works with the 2025 patch and later game versions.[/quote]
+[list]
+[*][b]With Vortex:[/b] use the latest version of Vortex and the [url=https://www.nexusmods.com/site/mods/202]Subnautica Support extension[/url], then let Vortex do its thing.[/*]
+[*][b]Manual installation:[/b] unzip the mod into <gamefolder>\BepInEx.[/*]
+[/list]
+[size=5][color=#4DD8FF][b]Source Code[/b][/color][/size]
+All of my mods are open source, and you can find the full source code in my [url=https://github.com/mroshaw/SubnauticaThunderKitMods]Subnautica Mods GitHub Repository[/url].
+
+[size=5][color=#4DD8FF][b]Want to make your own mods for Subnautica?[/b][/color][/size]
+If you'd like to try making your own mods for the Subnautica games, why not start with my [url=https://mroshaw.github.io/Subnautica/]Beginner's Guide to Modding Subnautica[/url]? The guide covers all of the basics and includes a step-by-step walkthrough of your first mod!

@@ -26,7 +26,7 @@
   ],
 
   "faq": [
-    { "question": "How do I install?", "answer": "Use the OpenMods Manager or extract the zip into your game folder." }
+    { "question": "How do I install?", "answer": "Use the OpenMods Manager or extract the zip into the BepInEx folder in your game folder." }
   ],
 
   "dependencies": {

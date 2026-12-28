@@ -1,28 +1,62 @@
-# Holo Display SN
+# Holo Displays SN
 
-This mod adds a new internal item to your habitat builder, the "Holo Display". You can construct this anywhere in a base or in the Cyclops. Interact with the control panel, and you can choose to display a rotating hologram of any creature or vehicle that you've discovered so far. You can have as many displays as you like, and in each you can change the object, rotation speed and hologram scale directly in the control panel.
+**You found it. You scanned it. Now put it on show.**
 
-## Features
+![Cyclops hologram](./media/CyclopsHolo.png)
 
-This mod adds a new, unlocked item to the habitat builder: the "Holo Display".
+Your PDA is full of remarkable things, and they deserve better than a databank entry. This mod adds a new interior item to your Habitat Builder, the **Holo Display**: a projector that shows a rotating, glowing 3D hologram of the things you've discovered on 4546B.
 
-- Build any number, anywhere inside your base.
-- Select any discovered creature, flora, base piece, alien artefact or vehicle to display a rotating, 3D hologram.
-- Configure rotation scale, speed and direction in each build display.
+Show off your Cyclops, keep a Crashfish where it can't hurt you, or build a whole museum. You can have as many displays as you like.
 
-## Options
+## What can it show?
 
-Go to Options > Mod Options, and you can tweak some features of the mod:
+- **Creatures**, from the friendly to the not-so-friendly.
+- **Vehicles**, including the Seamoth, Prawn Suit and Cyclops.
+- **Flora, base pieces and alien artefacts.**
 
-- **Detailed Logging** - only enable this if you have an issue and want to provide useful logging when reporting a bug.
+Displays only offer what you've already discovered, so there are no spoilers, and the collection grows as you explore.
 
-Coming soon for Below Zero﻿!
+![Crashfish hologram](./media/CrashFishHolo.png)
+
+## How to use it
+
+Click the control panel and it rises up, ready to use. When you're finished, it folds itself neatly out of the way. Each display has its own settings, and remembers them in your save:
+
+- **Object:** browse by category, then step through everything in it
+- **Rotation:** spin left or right, faster or slower, or stop it completely
+- **Scale:** shrink the hologram to half size, or grow it by half again
+
+The control panel UI is available in **English, French, German and Spanish**, with more translations to come.
+
+## How to build a Holo Display
+
+The Holo Display is unlocked from the start, and you can build it anywhere in a base or in the Cyclops. It needs a powered base or sub to run.
 
 ## Installation and Dependencies
 
-> ***IMPORTANT!** This mod uses **BepInEx** ﻿﻿and **Nautilus**﻿﻿. You **must** install the latest versions of these to use this mod. As the 2025 patch broke a lot of mods, you must use **Nautilus version 1.0.0-pre.50** or later.*
+> **IMPORTANT!** This mod needs the latest versions of **BepInEx** and **Nautilus** (version 1.0.0-pre.50 or later), and only works with the 2025 patch and later game versions.
+
+- **With the OpenMods Manager:** install the mod from the manager.
+- **Manual installation:** unzip the mod into `<gamefolder>\BepInEx`.
+
+## Options
+
+Go into Options > Mods, where you can tweak some settings:
+
+- **Detailed logging:** only enable this if you have an issue and want to provide useful logging when reporting a bug.
+
+## Playing Below Zero?
+
+Holo Displays is coming soon for Below Zero!
 
 ## Source Code
 
 All of my mods are open source, and you can find the full source code in my [Subnautica Mods GitHub Repository](https://github.com/mroshaw/SubnauticaThunderKitMods).
 
+## Attribution
+
+The hologram shader is from the [Sci-Fi Shader Pack](https://assetstore.unity.com/packages/vfx/shaders/sci-fi-shader-pack-164287) by [SomeOneWhoCares](https://assetstore.unity.com/publishers/45423), purchased from the Unity Asset Store.
+
+## Want to make your own mods for Subnautica?
+
+If you'd like to try making your own mods for the Subnautica games, why not start with my [Beginner's Guide to Modding Subnautica](https://mroshaw.github.io/Subnautica/)? The guide covers all of the basics and includes a step-by-step walkthrough of your first mod!

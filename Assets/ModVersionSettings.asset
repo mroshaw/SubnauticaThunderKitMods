@@ -24,13 +24,17 @@ MonoBehaviour:
       major: 1
       minor: 1
       patch: 1
+    changeLogForNextPublish: 
     publishingSites: -1
     nexusMods:
       fileGroupId: 2434717
       gameScopedModId: 2795
       gameDomain: subnautica
-      displayName: AutoLockerLabels SN
-      description: Main mod file
+      displayName: Aqua Eclipse SN
+      shortDescription: Adds an "eclipse now" command that accelerates game time
+        to the next solar eclipse.
+      descriptionFile: {fileID: 4900000, guid: e157f186ebcbd7242955e69249c2958b, type: 3}
+      fileDescription: Main mod file
       fileCategory: main
       archiveExistingVersion: 1
       updateModVersion: 1
@@ -55,13 +59,18 @@ MonoBehaviour:
       major: 1
       minor: 1
       patch: 0
+    changeLogForNextPublish: 
     publishingSites: -1
     nexusMods:
       fileGroupId: 7895037
       gameScopedModId: 4152
       gameDomain: subnautica
       displayName: AutoLockerLabels SN
-      description: Main mod file
+      shortDescription: Adds editable labels to freestanding lockers and adds a toggleable
+        "auto" mode that automatically sets the labels on both freestanding and small
+        lockers, based on their contents.
+      descriptionFile: {fileID: 4900000, guid: e15dea111c3597349a4895aede8b48ef, type: 3}
+      fileDescription: Main mod file
       fileCategory: main
       archiveExistingVersion: 1
       updateModVersion: 1
@@ -86,13 +95,16 @@ MonoBehaviour:
       major: 1
       minor: 0
       patch: 2
+    changeLogForNextPublish: 
     publishingSites: -1
     nexusMods:
       fileGroupId: 7879512
       gameScopedModId: 4147
       gameDomain: subnautica
       displayName: CuddleCam_SN
-      description: Main mod file
+      shortDescription: See through the eyes of your adorable Cuddlefish!
+      descriptionFile: {fileID: 4900000, guid: 9ac37a748e817ef4e8d8c1746e140223, type: 3}
+      fileDescription: Main mod file
       fileCategory: main
       archiveExistingVersion: 1
       updateModVersion: 1
@@ -117,13 +129,53 @@ MonoBehaviour:
       major: 1
       minor: 5
       patch: 2
+    changeLogForNextPublish: 
     publishingSites: -1
     nexusMods:
       fileGroupId: 1997344
       gameScopedModId: 1190
       gameDomain: subnautica
       displayName: CuddlefishRecall_SN
-      description: Main mod file
+      shortDescription: Lost your precious Cuddlefish? No problem, the Cuddlefish
+        Recall mod is here to help!
+      descriptionFile: {fileID: 4900000, guid: 9c9a6fa41b5981b4d8ae17327af892c8, type: 3}
+      fileDescription: Main mod file
+      fileCategory: main
+      archiveExistingVersion: 1
+      updateModVersion: 1
+      primaryModManagerDownload: 1
+      allowModManagerDownload: 1
+      showRequirementsPopup: 1
+    gitHub:
+      tagNameTemplate: '{archiveName}-v{version}'
+      releaseTitleTemplate: '{displayName} v{version}'
+      targetCommitish: 
+      draft: 0
+      prerelease: 0
+      generateReleaseNotes: 0
+  - name: Holo Displays SN
+    pluginScript: {fileID: 11500000, guid: 7bd867ddebe33774faee31a938bb8cc6, type: 3}
+    manifest: {fileID: 11400000, guid: 827650783cd96444ab2cbbc2b233836b, type: 2}
+    version:
+      major: 1
+      minor: 0
+      patch: 1
+    currentPublishedVersion:
+      major: 1
+      minor: 0
+      patch: 0
+    changeLogForNextPublish: 
+    publishingSites: -1
+    nexusMods:
+      fileGroupId: 4960687239386
+      gameScopedModId: 4660
+      gameDomain: subnautica
+      displayName: HoloDisplays_SN
+      shortDescription: Adds a "Holo Display" constructible to the habitat builder.
+        Project holographic images of discovered creatures and vehicles anywhere
+        in your base!
+      descriptionFile: {fileID: 4900000, guid: 272b3ada80c1f4f45995c3476675c864, type: 3}
+      fileDescription: Main mod file
       fileCategory: main
       archiveExistingVersion: 1
       updateModVersion: 1
@@ -148,13 +200,16 @@ MonoBehaviour:
       major: 1
       minor: 7
       patch: 0
+    changeLogForNextPublish: 
     publishingSites: -1
     nexusMods:
       fileGroupId: 2428891
       gameScopedModId: 2695
       gameDomain: subnautica
       displayName: BiggerAquariums_SN
-      description: 
+      shortDescription: Adds new buildable aquariums to the habitat builder.
+      descriptionFile: {fileID: 4900000, guid: fc2bfd07a86a3b5458dcc96c85c61ad0, type: 3}
+      fileDescription: Main mod file
       fileCategory: main
       archiveExistingVersion: 1
       updateModVersion: 1
@@ -179,13 +234,20 @@ MonoBehaviour:
       major: 0
       minor: 0
       patch: 4
+    changeLogForNextPublish: 
     publishingSites: -1
     nexusMods:
       fileGroupId: 8196627
       gameScopedModId: 4297
       gameDomain: subnautica
       displayName: SaveMyEyesUltimate_SN
-      description: Main mod file
+      shortDescription: 'This mod provides settings and toggles for players with
+        photosensitivity and light sensitivity. The mod is a continuation and enhancement
+        of the "Save My Eyes" mods by mod author "kelsarhu", created with their explicit
+        permission. IMPORTANT: This is a BETA/EARLY ACCESS BUILD for testing and
+        feedback. Please read the description for more details!'
+      descriptionFile: {fileID: 4900000, guid: 5867b6f7d08e1cc478b4b64d1f3b82bb, type: 3}
+      fileDescription: Main mod file
       fileCategory: main
       archiveExistingVersion: 1
       updateModVersion: 1
@@ -210,13 +272,17 @@ MonoBehaviour:
       major: 1
       minor: 2
       patch: 3
+    changeLogForNextPublish: 
     publishingSites: -1
     nexusMods:
       fileGroupId: 2435107
       gameScopedModId: 2807
       gameDomain: subnautica
       displayName: StartupCommands_SN
-      description: Main mod file
+      shortDescription: Allows you to configure a list of console commands that are
+        executed every time the game is started or a game is loaded.
+      descriptionFile: {fileID: 4900000, guid: db8b54dcd85514e4883d3f0be91e22cf, type: 3}
+      fileDescription: Main mod file
       fileCategory: main
       archiveExistingVersion: 1
       updateModVersion: 1
@@ -241,13 +307,18 @@ MonoBehaviour:
       major: 2
       minor: 13
       patch: 0
-    publishingSites: 2
+    changeLogForNextPublish: 
+    publishingSites: -1
     nexusMods:
       fileGroupId: 2083597
       gameScopedModId: 1373
       gameDomain: subnautica
       displayName: SubnauticaPets2_SN
-      description: Main mod file
+      shortDescription: 'A failed experiment to tame and weaponise the creatures
+        of 4546B presents an opportunity: to use the tech for good, and bring companionship
+        and hope in your struggle to survive!'
+      descriptionFile: {fileID: 4900000, guid: af1d26f82e8612d4ea46e290cf91a099, type: 3}
+      fileDescription: Main mod file
       fileCategory: main
       archiveExistingVersion: 1
       updateModVersion: 1
@@ -272,13 +343,17 @@ MonoBehaviour:
       major: 1
       minor: 1
       patch: 0
+    changeLogForNextPublish: 
     publishingSites: -1
     nexusMods:
       fileGroupId: 8131314
       gameScopedModId: 4218
       gameDomain: subnautica
       displayName: TameCreatures_SN
-      description: Main mod file
+      shortDescription: Tired of being harassed by pesky Stalkers? Warpers driving
+        you crazy? Too scared to face a Leviathan? Then this is the mod for you!
+      descriptionFile: {fileID: 4900000, guid: fa6a1ad8f291e1a4eb4463abe41c93bd, type: 3}
+      fileDescription: Main mod file
       fileCategory: main
       archiveExistingVersion: 1
       updateModVersion: 1
@@ -303,44 +378,17 @@ MonoBehaviour:
       major: 1
       minor: 2
       patch: 0
+    changeLogForNextPublish: 
     publishingSites: -1
     nexusMods:
       fileGroupId: 8096199
       gameScopedModId: 4194
       gameDomain: subnautica
       displayName: VehicleEnhancements_SN
-      description: 
-      fileCategory: main
-      archiveExistingVersion: 1
-      updateModVersion: 1
-      primaryModManagerDownload: 1
-      allowModManagerDownload: 1
-      showRequirementsPopup: 1
-    gitHub:
-      tagNameTemplate: '{archiveName}-v{version}'
-      releaseTitleTemplate: '{displayName} v{version}'
-      targetCommitish: 
-      draft: 0
-      prerelease: 0
-      generateReleaseNotes: 0
-  - name: Holo Displays SN
-    pluginScript: {fileID: 11500000, guid: 7bd867ddebe33774faee31a938bb8cc6, type: 3}
-    manifest: {fileID: 11400000, guid: 827650783cd96444ab2cbbc2b233836b, type: 2}
-    version:
-      major: 1
-      minor: 0
-      patch: 0
-    currentPublishedVersion:
-      major: 1
-      minor: 0
-      patch: 0
-    publishingSites: -1
-    nexusMods:
-      fileGroupId: 4960687239386
-      gameScopedModId: 4660
-      gameDomain: subnautica
-      displayName: HoloDisplays_SN
-      description: Main mod file
+      shortDescription: Adds loads of great new features to the base game vehicles
+        in Subnautica!
+      descriptionFile: {fileID: 4900000, guid: abf0b130e99738442947fc87068132bc, type: 3}
+      fileDescription: Main mod file
       fileCategory: main
       archiveExistingVersion: 1
       updateModVersion: 1

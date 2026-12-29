@@ -111,3 +111,10 @@ crashlytics-build.properties
 # Include the RipperAssetImporter package submodule
 !/[Pp]ackages/RippedAssetImporter
 !/[Pp]ackages/RippedAssetImporter/**
+
+# More JetBrains files
+*.DotSettings
+
+# Internal dev/test stuff
+/[Aa]ssets/Mods/OdysseyMaterialExport_SN/
+/[Aa]ssets/Mods/OdysseyMaterialExport_SN.meta

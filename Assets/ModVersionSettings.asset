@@ -164,7 +164,9 @@ MonoBehaviour:
       major: 1
       minor: 1
       patch: 0
-    changeLogForNextPublish: 
+    changeLogForNextPublish: '
+
+'
     publishingSites: -1
     nexusMods:
       fileGroupId: 8723361

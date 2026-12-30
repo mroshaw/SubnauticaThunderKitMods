@@ -158,15 +158,16 @@ MonoBehaviour:
     manifest: {fileID: 11400000, guid: 827650783cd96444ab2cbbc2b233836b, type: 2}
     version:
       major: 1
-      minor: 1
+      minor: 2
       patch: 0
     currentPublishedVersion:
       major: 1
       minor: 1
       patch: 0
-    changeLogForNextPublish: '
+    changeLogForNextPublish: 'Added shader support for Mac.
 
-'
+      Reduced asset
+      bundle size from 56 MB to 17 MB.'
     publishingSites: -1
     nexusMods:
       fileGroupId: 8723361

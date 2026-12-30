@@ -15,6 +15,9 @@ namespace DaftAppleGames.HoloDisplays
         private const string HologramMaterialAssetName = "HologramMaterial.mat";
         private const string CyclopsSceneName = "Cyclops";
 
+        private static readonly int GlitchFrequencyProperty = Shader.PropertyToID("_GlitchFrequency");
+        private static readonly int GlitchMagnitudeProperty = Shader.PropertyToID("_GlitchMagnitude");
+
         private static HologramCache instance;
 
         // A null template is one that failed, so that it isn't tried again
@@ -48,6 +51,7 @@ namespace DaftAppleGames.HoloDisplays
             templateParent = templateParentObject.transform;
             templateParent.SetParent(transform, false);
             hologramMaterial = ShaderAssetUtils.GetObjectFromAssetBundle<Material>(HologramMaterialAssetName) as Material;
+            ApplyGlitch();
         }
 
         private void OnDestroy()
@@ -56,6 +60,24 @@ namespace DaftAppleGames.HoloDisplays
             {
                 prefabRequest.Release();
             }
+        }
+
+        /// <summary>
+        /// Gives every hologram the glitch settings from the mod options. Does nothing until the first hologram is requested.
+        /// </summary>
+        internal static void UpdateGlitch()
+        {
+            if (instance)
+            {
+                instance.ApplyGlitch();
+            }
+        }
+
+        private void ApplyGlitch()
+        {
+            // All holograms share this one material
+            hologramMaterial.SetFloat(GlitchFrequencyProperty, ConfigFile.GlitchFrequency);
+            hologramMaterial.SetFloat(GlitchMagnitudeProperty, ConfigFile.GlitchMagnitude / 100f);
         }
 
         /// <summary>

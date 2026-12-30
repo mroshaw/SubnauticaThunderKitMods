@@ -170,7 +170,10 @@ MonoBehaviour:
       asset bundle size from 60 MB to 6 MB.
 
       Fixed issue where console sometimes
-      didn''t get power when a save game was loaded.'
+      didn''t get power when a save game was loaded.
+
+      Added optional "glitch"
+      effect to the Hologram shader.'
     publishingSites: -1
     nexusMods:
       fileGroupId: 8723361

@@ -54,12 +54,13 @@ MonoBehaviour:
     version:
       major: 1
       minor: 1
-      patch: 0
+      patch: 1
     currentPublishedVersion:
       major: 1
       minor: 1
       patch: 0
-    changeLogForNextPublish: 
+    changeLogForNextPublish: Replaced deprecated Nautilus components to support future
+      Nautilus versions.
     publishingSites: -1
     nexusMods:
       fileGroupId: 7895037
@@ -90,12 +91,13 @@ MonoBehaviour:
     version:
       major: 1
       minor: 0
-      patch: 2
+      patch: 3
     currentPublishedVersion:
       major: 1
       minor: 0
       patch: 2
-    changeLogForNextPublish: 
+    changeLogForNextPublish: Replaced deprecated Nautilus components to support future
+      Nautilus versions.
     publishingSites: -1
     nexusMods:
       fileGroupId: 7879512
@@ -159,12 +161,12 @@ MonoBehaviour:
     version:
       major: 1
       minor: 2
-      patch: 0
+      patch: 1
     currentPublishedVersion:
       major: 1
       minor: 2
       patch: 0
-    changeLogForNextPublish: 
+    changeLogForNextPublish: Small tweak to remove unnecessary rotation patch
     publishingSites: -1
     nexusMods:
       fileGroupId: 8723361
@@ -195,12 +197,13 @@ MonoBehaviour:
     version:
       major: 1
       minor: 7
-      patch: 0
+      patch: 1
     currentPublishedVersion:
       major: 1
       minor: 7
       patch: 0
-    changeLogForNextPublish: 
+    changeLogForNextPublish: Replaced deprecated Nautilus components to support future
+      Nautilus versions.
     publishingSites: -1
     nexusMods:
       fileGroupId: 2428891
@@ -267,12 +270,13 @@ MonoBehaviour:
     version:
       major: 1
       minor: 2
-      patch: 3
+      patch: 4
     currentPublishedVersion:
       major: 1
       minor: 2
       patch: 3
-    changeLogForNextPublish: 
+    changeLogForNextPublish: Replaced deprecated Nautilus components to support future
+      Nautilus versions.
     publishingSites: -1
     nexusMods:
       fileGroupId: 2435107
@@ -307,7 +311,8 @@ MonoBehaviour:
       major: 2
       minor: 13
       patch: 0
-    changeLogForNextPublish: 
+    changeLogForNextPublish: Replaced deprecated Nautilus components to support future
+      Nautilus versions.
     publishingSites: -1
     nexusMods:
       fileGroupId: 2083597
@@ -373,12 +378,13 @@ MonoBehaviour:
     version:
       major: 1
       minor: 2
-      patch: 0
+      patch: 1
     currentPublishedVersion:
       major: 1
       minor: 2
       patch: 0
-    changeLogForNextPublish: 
+    changeLogForNextPublish: Replaced deprecated Nautilus components to support future
+      Nautilus versions.
     publishingSites: -1
     nexusMods:
       fileGroupId: 8096199
@@ -404,3 +410,4 @@ MonoBehaviour:
       generateReleaseNotes: 0
   gitHubOwner: mroshaw
   gitHubRepository: SubnauticaThunderKitMods
+  releasePipeline: {fileID: 11400000, guid: f0f9f70dee4aa5b46983915d3029fed8, type: 2}

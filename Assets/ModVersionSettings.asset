@@ -58,9 +58,8 @@ MonoBehaviour:
     currentPublishedVersion:
       major: 1
       minor: 1
-      patch: 0
-    changeLogForNextPublish: Replaced deprecated Nautilus components to support future
-      Nautilus versions.
+      patch: 1
+    changeLogForNextPublish: 
     publishingSites: -1
     nexusMods:
       fileGroupId: 7895037
@@ -95,9 +94,8 @@ MonoBehaviour:
     currentPublishedVersion:
       major: 1
       minor: 0
-      patch: 2
-    changeLogForNextPublish: Replaced deprecated Nautilus components to support future
-      Nautilus versions.
+      patch: 3
+    changeLogForNextPublish: 
     publishingSites: -1
     nexusMods:
       fileGroupId: 7879512
@@ -166,7 +164,13 @@ MonoBehaviour:
       major: 1
       minor: 2
       patch: 0
-    changeLogForNextPublish: Small tweak to remove unnecessary rotation patch
+    changeLogForNextPublish: 'Small tweak to remove unnecessary rotation patch.
+
+      Base
+      projectors now change colour alongwith the hologram.
+
+      Fixed potential
+      issue where Holo Display becomes unparented to base piece.'
     publishingSites: -1
     nexusMods:
       fileGroupId: 8723361
@@ -274,9 +278,8 @@ MonoBehaviour:
     currentPublishedVersion:
       major: 1
       minor: 2
-      patch: 3
-    changeLogForNextPublish: Replaced deprecated Nautilus components to support future
-      Nautilus versions.
+      patch: 4
+    changeLogForNextPublish: 
     publishingSites: -1
     nexusMods:
       fileGroupId: 2435107
@@ -311,8 +314,10 @@ MonoBehaviour:
       major: 2
       minor: 13
       patch: 0
-    changeLogForNextPublish: Replaced deprecated Nautilus components to support future
-      Nautilus versions.
+    changeLogForNextPublish: 'Replaced deprecated Nautilus components to support
+      future Nautilus versions.
+
+      Fixed picture frame NRE warning.'
     publishingSites: -1
     nexusMods:
       fileGroupId: 2083597
@@ -382,9 +387,8 @@ MonoBehaviour:
     currentPublishedVersion:
       major: 1
       minor: 2
-      patch: 0
-    changeLogForNextPublish: Replaced deprecated Nautilus components to support future
-      Nautilus versions.
+      patch: 1
+    changeLogForNextPublish: 
     publishingSites: -1
     nexusMods:
       fileGroupId: 8096199

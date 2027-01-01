@@ -27,8 +27,8 @@ MonoBehaviour:
   CachedImageCount: 11
   CacheSize: 0.51
   MarkdownOpenMode: 1
-  SelectedPipeline: {fileID: 11400000, guid: f0f9f70dee4aa5b46983915d3029fed8, type: 2}
-  SelectedManifest: {fileID: 11400000, guid: 2a7aa74265774cb88aaf0b8dd200a64b, type: 2}
+  SelectedPipeline: {fileID: 11400000, guid: 746e92e9be53c944b942266e703fa5ce, type: 2}
+  SelectedManifest: {fileID: 11400000, guid: 827650783cd96444ab2cbbc2b233836b, type: 2}
   QuickAccessPipelines:
   - {fileID: 11400000, guid: f0f9f70dee4aa5b46983915d3029fed8, type: 2}
   - {fileID: 11400000, guid: b9e40e7f4b1ab1b48a2da76a4a3c5e66, type: 2}

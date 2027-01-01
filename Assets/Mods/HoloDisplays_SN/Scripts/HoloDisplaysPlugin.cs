@@ -2,7 +2,6 @@ using System.Collections.Generic;
 using System.Reflection;
 using BepInEx;
 using DaftAppleGames.ModTools;
-using HarmonyLib;
 using Nautilus.Handlers;
 using Nautilus.Utility;
 using UnityEngine;
@@ -15,7 +14,7 @@ namespace DaftAppleGames.HoloDisplays
     {
         private const string MyGuid = "com.mroshaw.holodisplayssn";
         private const string PluginName = "Holo Displays SN";
-        private const string VersionString = "1.2.0";
+        private const string VersionString = "1.2.1";
         
         private const string AssetBundleName = "holodisplaysassetbundle";
         private const string ShaderBundleName = "holodisplaysshaderbundle";
@@ -25,7 +24,6 @@ namespace DaftAppleGames.HoloDisplays
         internal static HoloDisplaySaveData SaveData;
         
         // Config file / UI initialisation
-        private static readonly Harmony Harmony = new Harmony(MyGuid);
 #if !UNITY_EDITOR
         internal static readonly ModConfigFile ConfigFile = OptionsPanelHandler.RegisterModOptions<ModConfigFile>();
         internal static ModLog ModDebugLog;
@@ -53,8 +51,6 @@ namespace DaftAppleGames.HoloDisplays
 
             HoloDisplayPrefab.Register();
 
-            // Patch in our MOD
-            Harmony.PatchAll();
             ModDebugLog.LogInfo($"PluginName: {PluginName}, VersionString: {VersionString} is loaded.");
         }
     }

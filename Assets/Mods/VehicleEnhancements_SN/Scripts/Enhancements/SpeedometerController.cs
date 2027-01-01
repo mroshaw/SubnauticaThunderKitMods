@@ -1,3 +1,4 @@
+using Nautilus.Utility;
 using TMPro;
 using Sirenix.OdinInspector;
 using UnityEngine;
@@ -76,6 +77,12 @@ namespace DaftAppleGames.VehicleEnhancements_SN.Enhancements
             speedometerRoot.SetActive(ConfigFile.IsSpeedometerEnabled(vehicle));
             SetDisplay(0.0f, 0.0f);
             SetVerticalDisplay(0.0f, 0.0f);
+        }
+
+        private void Start()
+        {
+            // The game font is not available when the HUD is created, so apply it on first use.
+            FontUtils.SetFontInChildren(speedometerRoot, FontUtils.Aller_Rg);
         }
 
         private void Update()

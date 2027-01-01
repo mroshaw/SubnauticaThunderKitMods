@@ -12,7 +12,7 @@ namespace DaftAppleGames.StartupCommand
     {
         private const string MyGuid = "com.mroshaw.startupcommands";
         private const string PluginName = "Startup Commands SN";
-        internal const string VersionString = "1.2.3";
+        internal const string VersionString = "1.2.4";
 
         // Contains the command config UI prefab
         private const string AssetBundleName = "startupcommandassetbundle";

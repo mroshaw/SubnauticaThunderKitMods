@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using DaftAppleGames.ModTools.Extensions;
 using DaftAppleGames.SubnauticaPets.Pets;
+using Nautilus.Utility;
 using TMPro;
 using UnityEngine;
 using Button = UnityEngine.UI.Button;
@@ -455,6 +456,7 @@ namespace DaftAppleGames.SubnauticaPets.BaseParts
             var templatePrefab = GetScrollListTemplate(petType);
 
             var newButtonObject = Instantiate(templatePrefab, petsScrollViewContent.transform);
+            FontUtils.SetFontInChildren(newButtonObject, FontUtils.Aller_Rg);
             newButtonObject.GetComponentInChildren<TextMeshProUGUI>(true).SetText(petName);
             newButtonObject.name = $"ListButton{indexNum.ToString()}-{petName}-{petType}";
 

@@ -13,7 +13,6 @@ GameObject:
   - component: {fileID: 6563980317289887556}
   - component: {fileID: 6563980317289887557}
   - component: {fileID: 6563980317289887562}
-  - component: {fileID: 1761815513124201243}
   m_Layer: 0
   m_Name: Cube
   m_TagString: Untagged
@@ -109,19 +108,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   rotationVector: {x: 0, y: 1, z: 0}
   rotationSpeed: 90
---- !u!114 &1761815513124201243
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6563980317289887560}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 1730975643, guid: b35933d85230a204b91c2454a36698f8, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  applyTo: {fileID: 6563980317289887560}
 --- !u!1 &6563980318341309949
 GameObject:
   m_ObjectHideFlags: 0

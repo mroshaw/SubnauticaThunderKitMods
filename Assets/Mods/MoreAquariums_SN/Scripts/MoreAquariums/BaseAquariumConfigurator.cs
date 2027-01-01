@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
+using Nautilus.Utility;
 using UnityEngine;
 using static DaftAppleGames.MoreAquariums.MoreAquariumsPlugin;
 
@@ -15,6 +16,15 @@ namespace DaftAppleGames.MoreAquariums
         private const string StorageObjectName = "AquariumStorage";
         private const string StorageRootName = "StorageRoot";
         private const int AquariumCapacity = 20;
+        private const string GlassPanelPath = "ObservatoryAquariumModel2/GlassPanel";
+
+        private static readonly string[] GameShaderObjectPaths =
+        {
+            "ObservatoryAquariumModel2/Room_Observatory/BaseRoomObservatory",
+            "ObservatoryAquariumModel2/Room_Observatory/BaseRoomObservatoryInterior",
+            "ObservatoryAquariumModel2/Sand",
+            "Rocks"
+        };
 
         [SerializeField] private GameObject interactionObject;
 
@@ -194,6 +204,7 @@ namespace DaftAppleGames.MoreAquariums
             CopyLocalTransform(newModelMarker, newModel.transform);
             ApplyNativeObservatoryMaterials(existingRenderers, newModel);
             RemoveDeferredMaterialApplicators(newModel);
+            ApplyGameShadersAndGlass(newModel);
 
             foreach (Renderer existingRenderer in existingRenderers)
             {
@@ -286,6 +297,39 @@ namespace DaftAppleGames.MoreAquariums
             ModDebugLog.LogDebug(
                 $"Removed {materialApplicators.Length} deferred material applicators " +
                 $"from the custom Observatory model.");
+        }
+
+        /// <summary>
+        /// Applies game shaders and the glass panel material to the authored model.
+        /// </summary>
+        private static void ApplyGameShadersAndGlass(GameObject newModel)
+        {
+            foreach (string objectPath in GameShaderObjectPaths)
+            {
+                Transform shaderTransform = newModel.transform.Find(objectPath);
+                if (!shaderTransform)
+                {
+                    ModDebugLog.LogError(
+                        $"Could not find '{objectPath}' on the custom Observatory model.");
+                    continue;
+                }
+
+                MaterialUtils.ApplySNShaders(shaderTransform.gameObject);
+            }
+
+            Transform glassPanelTransform = newModel.transform.Find(GlassPanelPath);
+            if (!glassPanelTransform ||
+                !glassPanelTransform.TryGetComponent(out Renderer glassPanelRenderer))
+            {
+                ModDebugLog.LogError(
+                    $"Could not find a Renderer on '{GlassPanelPath}' on the custom " +
+                    "Observatory model.");
+                return;
+            }
+
+            Material[] glassPanelMaterials = glassPanelRenderer.materials;
+            glassPanelMaterials[0] = MaterialUtils.GlassMaterial;
+            glassPanelRenderer.materials = glassPanelMaterials;
         }
 
         private static string NormalizeMaterialName(string materialName)

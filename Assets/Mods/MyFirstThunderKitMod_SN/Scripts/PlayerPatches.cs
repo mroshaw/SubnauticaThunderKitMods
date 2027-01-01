@@ -1,4 +1,5 @@
 ﻿using HarmonyLib;
+using Nautilus.Utility;
 using UnityEngine;
 
 namespace DaftAppleGames.MyFirstThunderKitMod
@@ -27,6 +28,8 @@ namespace DaftAppleGames.MyFirstThunderKitMod
             // Scale the instance - you could also set the scale in your prefab in Unity
             newPrefabInstance.transform.localScale = new Vector3(0.5f, 0.5f, 0.5f);
             newPrefabInstance.name = "MyNewPrefabInstance";
+            // Apply the Subnautica shaders so the prefab is lit like other objects in the game
+            MaterialUtils.ApplySNShaders(newPrefabInstance);
             
             MyFirstThunderKitModPlugin.ModLogger.LogInfo($"Prefab instance spawned!");
         }

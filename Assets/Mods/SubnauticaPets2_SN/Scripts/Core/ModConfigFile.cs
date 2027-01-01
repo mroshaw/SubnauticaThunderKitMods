@@ -3,6 +3,7 @@ using DaftAppleGames.SubnauticaPets.UserInterface;
 using Nautilus.Json;
 using Nautilus.Options;
 using Nautilus.Options.Attributes;
+using Nautilus.Utility;
 using UnityEngine;
 using static DaftAppleGames.SubnauticaPets.SubnauticaPetsPlugin;
 
@@ -70,6 +71,7 @@ namespace DaftAppleGames.SubnauticaPets
             if (_aboutGameObject == null)
             {
                 _aboutGameObject = ModAssetUtils.GetPrefabInstanceFromAssetBundle(AboutGameObjectName, true);
+                FontUtils.SetFontInChildren(_aboutGameObject, FontUtils.Aller_Rg);
             }
         }
 

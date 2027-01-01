@@ -15,7 +15,7 @@ namespace DaftAppleGames.VehicleEnhancements_SN
     {
         private const string MyGuid = "com.mroshaw.vehicleenhancements.sn";
         private const string PluginName = "Vehicle Enhancements SN";
-        private const string VersionString = "1.2.0";
+        private const string VersionString = "1.2.1";
         private const string AssetBundleName = "enhancedvehiclesassetbundle";
 
         internal static ModAssetBundleUtils ModAssetUtils;

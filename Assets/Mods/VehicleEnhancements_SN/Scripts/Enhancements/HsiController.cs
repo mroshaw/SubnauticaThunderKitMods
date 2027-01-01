@@ -1,3 +1,4 @@
+using Nautilus.Utility;
 using Sirenix.OdinInspector;
 using TMPro;
 using UnityEngine;
@@ -77,6 +78,12 @@ namespace DaftAppleGames.VehicleEnhancements_SN.Enhancements
             inclinometerRoot.SetActive(ConfigFile.IsHsiEnabled(vehicle));
             SetDisplay(0.0f, 0.0f);
             SetNumericDisplay(0.0f, 0.0f);
+        }
+
+        private void Start()
+        {
+            // The game font is not available when the HUD is created, so apply it on first use.
+            FontUtils.SetFontInChildren(inclinometerRoot, FontUtils.Aller_Rg);
         }
 
         private void Update()

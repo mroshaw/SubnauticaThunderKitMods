@@ -118,6 +118,7 @@ namespace DaftAppleGames.CuddleCam_SN
                 modelPlaceholder.transform,
                 false);
             ApplyMonitorTexture(monitorModel, monitorTexture);
+            FontUtils.SetFontInChildren(prefabGameObject, FontUtils.Aller_Rg);
 
             PrefabUtils.AddBasicComponents(
                 prefabGameObject,

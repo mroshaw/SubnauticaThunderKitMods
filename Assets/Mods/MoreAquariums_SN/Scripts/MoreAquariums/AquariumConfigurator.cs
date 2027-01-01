@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using DaftAppleGames.ModTools;
+using Nautilus.Utility;
 using Sirenix.OdinInspector;
 using UnityEngine;
 using static DaftAppleGames.MoreAquariums.MoreAquariumsPlugin;
@@ -90,6 +91,7 @@ namespace DaftAppleGames.MoreAquariums
             GameObject newRocks = Instantiate(
                 rocksObject, aquariumGameObject.transform, true);
             CopyLocalTransform(rocksObject.transform, newRocks.transform);
+            MaterialUtils.ApplySNShaders(newRocks);
             instantiatedObjects.Add(rocksObject, newRocks);
         }
 

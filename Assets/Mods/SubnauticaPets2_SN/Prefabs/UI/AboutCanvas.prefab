@@ -1626,7 +1626,6 @@ GameObject:
   - component: {fileID: 9025161231496090475}
   - component: {fileID: 9025161231496090474}
   - component: {fileID: 2050526702}
-  - component: {fileID: 1559410617099830203}
   - component: {fileID: 7760916399244868506}
   m_Layer: 5
   m_Name: AboutCanvas
@@ -1801,19 +1800,6 @@ AudioSource:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
---- !u!114 &1559410617099830203
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 9025161232793898929}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 1413667307, guid: b35933d85230a204b91c2454a36698f8, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  fontSetMode: 2
 --- !u!114 &7760916399244868506
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1974,7 +1960,6 @@ GameObject:
   - component: {fileID: 9025161233014057196}
   - component: {fileID: 9025161233014057198}
   - component: {fileID: 9025161233014057197}
-  - component: {fileID: 6995983119316808421}
   m_Layer: 5
   m_Name: About Panel
   m_TagString: Untagged
@@ -2040,19 +2025,6 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
---- !u!114 &6995983119316808421
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 9025161233014057195}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 1413667307, guid: b35933d85230a204b91c2454a36698f8, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  fontSetMode: 2
 --- !u!1 &9025161233135692054
 GameObject:
   m_ObjectHideFlags: 0

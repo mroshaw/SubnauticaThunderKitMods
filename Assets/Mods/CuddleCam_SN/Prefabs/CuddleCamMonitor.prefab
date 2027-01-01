@@ -12,7 +12,6 @@ GameObject:
   - component: {fileID: 224567168}
   - component: {fileID: 224567167}
   - component: {fileID: 224567166}
-  - component: {fileID: 8680708510617398294}
   - component: {fileID: 7039548021917334401}
   - component: {fileID: 7039548021917334402}
   m_Layer: 5
@@ -104,19 +103,6 @@ MonoBehaviour:
     m_Bits: 4261412663
   guiCameraSpace: 0
   interactionDistance: 3
---- !u!114 &8680708510617398294
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 224567165}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 1413667307, guid: b35933d85230a204b91c2454a36698f8, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  fontSetMode: 2
 --- !u!114 &7039548021917334401
 MonoBehaviour:
   m_ObjectHideFlags: 0

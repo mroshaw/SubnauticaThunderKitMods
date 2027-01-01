@@ -180,7 +180,6 @@ The whole submarine has 476 renderers, including its interior, so copying it wou
 |---|---|---|
 | `HoloDisplaysPlugin` | Plugin | Startup: logging, options, bundle, localisation, save data, prefab registration. |
 | `HoloDisplayPrefab` | Static class | Registers the buildable: recipe, unlock, icon, placement and prefab setup. |
-| `BuilderPatches` | Harmony patch | Makes the console face the player when they start to place a display (section 5.3). |
 | `HoloDisplay` | Component on the root | Owns one display's selection, speed and scale. Reacts to construction and power, and connects the parts below. |
 | `HologramConsole` | Component | The screen only. Raises events for the eight buttons, and shows the names and states it is given. |
 | `HologramConsoleInput` | Component | Gives the player a cursor at the console and releases it on exit. |
@@ -251,7 +250,7 @@ This fits better than cloning a vanilla item as Pet Console does, since nothing 
 
 **Meshes.** The model's meshes stay in the bundle, in `HoloDisplayModel.fbx`, and will be developed further in Blender. The console mesh started from the game's own, so for now the bundle contains a copy of a game asset.
 
-**Starting direction.** The game turns an item's front (+Z) towards the player who is placing it, but the console is on the prefab's +X side. `BuilderPatches` starts the game's own placement rotation at -90 degrees for this item, so the console faces the player, who can still rotate it. The prefab is not turned, because that would also turn displays that are already built.
+**Starting direction.** The game turns an item's front (+Z) towards the player who is placing it, so the console is on the prefab's +Z side. The player can still rotate it. In the model the console is on the +X side, so the prefab turns the model by -90 degrees. Displays built before that change are turned back once after loading (`HoloDisplayState.HasFrontConsole`), so their consoles stay where the player put them.
 
 ### 5.4 The catalogue
 

@@ -2,6 +2,7 @@
 using Nautilus.Json;
 using Nautilus.Options;
 using Nautilus.Options.Attributes;
+using Nautilus.Utility;
 using UnityEngine;
 using static DaftAppleGames.StartupCommand.StartupCommandPlugin;
 
@@ -48,6 +49,7 @@ namespace DaftAppleGames.StartupCommand
                 _commandConfigUi = ModAssetUtils.GetPrefabInstanceFromAssetBundle(CommandConfigUiPrefabAssetName, false);
                 _scriptConfigDialog = _commandConfigUi.GetComponentInChildren<ScriptConfigDialog>();
                 _scriptConfigDialog.Reparent();
+                FontUtils.SetFontInChildren(_scriptConfigDialog.gameObject, FontUtils.Aller_Rg);
             }
         }
         

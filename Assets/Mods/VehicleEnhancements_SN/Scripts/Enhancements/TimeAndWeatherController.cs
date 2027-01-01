@@ -1,3 +1,4 @@
+using Nautilus.Utility;
 using Sirenix.OdinInspector;
 using TMPro;
 using UnityEngine;
@@ -86,6 +87,12 @@ namespace DaftAppleGames.VehicleEnhancements_SN.Enhancements
             timeText.SetText("--:--");
             weatherImage.sprite = sunnyWeatherSprite;
             timeAndWeatherRoot.SetActive(ConfigFile.IsTimeAndWeatherEnabled(vehicle));
+        }
+
+        private void Start()
+        {
+            // The game font is not available when the HUD is created, so apply it on first use.
+            FontUtils.SetFontInChildren(timeAndWeatherRoot, FontUtils.Aller_Rg);
         }
 
         private void Update()

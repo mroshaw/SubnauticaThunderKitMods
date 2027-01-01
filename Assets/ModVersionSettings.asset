@@ -90,12 +90,13 @@ MonoBehaviour:
     version:
       major: 1
       minor: 0
-      patch: 3
+      patch: 4
     currentPublishedVersion:
       major: 1
       minor: 0
       patch: 3
-    changeLogForNextPublish: 
+    changeLogForNextPublish: Fix to prevent possible un-parenting of the Cuddlecam
+      monitor from the base.
     publishingSites: -1
     nexusMods:
       fileGroupId: 7879512

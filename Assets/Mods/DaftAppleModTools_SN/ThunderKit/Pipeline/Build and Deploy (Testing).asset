@@ -10,17 +10,16 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: a3695521163bdd74fa2845bbd3438240, type: 3}
-  m_Name: Build and Run
+  m_Name: Build and Deploy (Testing)
   m_EditorClassIdentifier: 
   Data:
-  - {fileID: 114316524637315588}
-  - {fileID: 114559832304535298}
-  - {fileID: 114679819151059082}
+  - {fileID: 2300000000000000001}
+  - {fileID: 2300000000000000005}
   QuickAccess: 1
   manifest: {fileID: 0}
---- !u!114 &114316524637315588
+--- !u!114 &2300000000000000001
 MonoBehaviour:
-  m_ObjectHideFlags: 1
+  m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
@@ -33,9 +32,9 @@ MonoBehaviour:
   Active: 1
   OverrideManifest: 1
   targetpipeline: {fileID: 11400000, guid: 1c58ca820d639e64488d96df44db16a5, type: 2}
---- !u!114 &114559832304535298
+--- !u!114 &2300000000000000005
 MonoBehaviour:
-  m_ObjectHideFlags: 1
+  m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
@@ -48,18 +47,3 @@ MonoBehaviour:
   Active: 1
   OverrideManifest: 1
   targetpipeline: {fileID: 11400000, guid: fa17dc9a02592f14b91a28a9c945a010, type: 2}
---- !u!114 &114679819151059082
-MonoBehaviour:
-  m_ObjectHideFlags: 1
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 50df4f9027e15e04b931a8d460fb22c5, type: 3}
-  m_Name: ExecutePipeline
-  m_EditorClassIdentifier: 
-  Active: 1
-  OverrideManifest: 1
-  targetpipeline: {fileID: 11400000, guid: 11765d6419e1ad9458a8df2e56d2c691, type: 2}

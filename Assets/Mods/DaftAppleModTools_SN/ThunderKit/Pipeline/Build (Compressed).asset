@@ -46,7 +46,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: a3695521163bdd74fa2845bbd3438240, type: 3}
-  m_Name: Build
+  m_Name: Build (Compressed)
   m_EditorClassIdentifier: 
   Data:
   - {fileID: -6829438743262259307}
@@ -58,8 +58,9 @@ MonoBehaviour:
   - {fileID: 4156783945345151082}
   - {fileID: 7963844026012339470}
   - {fileID: 7782552347644210410}
-  QuickAccess: 1
-  manifest: {fileID: 11400000, guid: 613d843feae198348800e55bdbc2c415, type: 2}
+  - {fileID: 594310000000000003}
+  QuickAccess: 0
+  manifest: {fileID: 0}
 --- !u!114 &114520525572577756
 MonoBehaviour:
   m_ObjectHideFlags: 1
@@ -73,7 +74,7 @@ MonoBehaviour:
   m_Name: StageAssetBundles
   m_EditorClassIdentifier: 
   Active: 1
-  AssetBundleBuildOptions: 1
+  AssetBundleBuildOptions: 256
   buildTarget: 5
   recurseDirectories: 0
   simulate: 0
@@ -91,6 +92,26 @@ MonoBehaviour:
   m_Name: StageThunderstoreManifest
   m_EditorClassIdentifier: 
   Active: 1
+--- !u!114 &594310000000000003
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 32aab264a642c8a41a88bc3296249a6d, type: 3}
+  m_Name: DeleteFiles
+  m_EditorClassIdentifier: 
+  Active: 1
+  PerManifest: 0
+  ListType: 0
+  Manifests: []
+  fileExtensions:
+  - meta
+  Path: <ManifestPluginStaging>
+  IsFatal: 1
 --- !u!114 &2200000000000000002
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -104,7 +125,7 @@ MonoBehaviour:
   m_Name: StageAssetBundles
   m_EditorClassIdentifier: 
   Active: 1
-  AssetBundleBuildOptions: 1
+  AssetBundleBuildOptions: 256
   buildTarget: 2
   recurseDirectories: 0
   simulate: 0

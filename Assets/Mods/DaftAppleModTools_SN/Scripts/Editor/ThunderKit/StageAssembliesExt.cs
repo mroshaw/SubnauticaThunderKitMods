@@ -186,6 +186,10 @@ namespace ThunderKit.Core.Pipelines.Jobs
                 while (builder.status == AssemblyBuilderStatus.IsCompiling)
                     await Task.Delay(100);
             }
+            else
+            {
+                throw new InvalidOperationException("AssemblyBuilder could not start building " + assemblyName);
+            }
 
             if (errors > 0)
             {

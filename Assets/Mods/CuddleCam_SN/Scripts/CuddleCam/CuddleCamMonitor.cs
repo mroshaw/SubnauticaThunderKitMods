@@ -32,6 +32,7 @@ namespace DaftAppleGames.CuddleCam_SN
         private bool hasSelectedSource;
         private float nextDistanceCheckTime;
         private float offscreenSince = -1f;
+        private bool isLightingRefreshed;
 
         private void Awake()
         {
@@ -89,6 +90,12 @@ namespace DaftAppleGames.CuddleCam_SN
 
         private void Update()
         {
+            if (!isLightingRefreshed && !WaitScreen.IsWaiting)
+            {
+                isLightingRefreshed = true;
+                RefreshLighting();
+            }
+
             if (Time.unscaledTime < nextDistanceCheckTime)
             {
                 return;
@@ -153,6 +160,17 @@ namespace DaftAppleGames.CuddleCam_SN
         {
             ModDebugLog.LogDebug($"Monitor '{gameObject.name}' received a sources-changed notification.");
             RefreshMonitor();
+        }
+
+        /// <summary>
+        /// Chooses the lighting again once loading has finished. While loading a save, the game can choose it before the monitor is in its base.
+        /// </summary>
+        private void RefreshLighting()
+        {
+            foreach (SkyApplier skyApplier in GetComponentsInChildren<SkyApplier>(true))
+            {
+                skyApplier.SetSky(skyApplier.anchorSky);
+            }
         }
 
         private void RefreshMonitor()

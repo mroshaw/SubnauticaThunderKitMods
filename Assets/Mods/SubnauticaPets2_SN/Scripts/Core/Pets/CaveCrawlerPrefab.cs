@@ -27,6 +27,8 @@ namespace DaftAppleGames.SubnauticaPets.Pets
             {
                 obj.SetActive(false);
                 PetPrefabConfigUtils.AddTechTag(obj, Info.TechType);
+                // Destroying is delayed, so a pet loaded straight away would still have this, and the game could move it out of its base
+                obj.DisableComponentsInChildren<LargeWorldEntity>();
                 obj.DestroyComponentsInChildren<LargeWorldEntity>();
                 GameObject modelGameObject = obj.GetComponentInChildren<Animator>(true).gameObject;
                 PetPrefabConfigUtils.AddVFXFabricating(obj, null, -0.2f, 0.5f, Vector3.zero, 1.0f, Vector3.zero);

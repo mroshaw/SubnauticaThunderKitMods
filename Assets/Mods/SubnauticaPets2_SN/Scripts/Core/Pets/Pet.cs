@@ -214,6 +214,24 @@ namespace DaftAppleGames.SubnauticaPets.Pets
 
 
         /// <summary>
+        /// Completes the setup of a pet that the game started before putting it in its base, which can happen while loading a save
+        /// </summary>
+        internal void RefreshBase()
+        {
+            if (Base)
+            {
+                return;
+            }
+
+            Base = GetComponentInParent<Base>();
+            if (Base)
+            {
+                _skyApplier.SetSky(_skyApplier.anchorSky);
+                CleanUpComponents();
+            }
+        }
+
+        /// <summary>
         /// Wait for data to be loaded, then update if this is a loaded pet
         /// </summary>
         /// <returns></returns>

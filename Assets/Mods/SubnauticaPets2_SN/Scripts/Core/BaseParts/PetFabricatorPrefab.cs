@@ -59,6 +59,8 @@ namespace DaftAppleGames.SubnauticaPets.BaseParts
                 {
                     obj.SetActive(false);
                     obj.AddComponent<PetFabricator>();
+                    // While loading a save, the game can start this before the fabricator is in its base, and would then move it out of the base
+                    obj.GetComponent<LargeWorldEntity>().enabled = false;
                     obj.ApplyNewMeshTexture("PetFabricatorTexture", "", ModAssetUtils);
                     obj.SetActive(false);
                 }

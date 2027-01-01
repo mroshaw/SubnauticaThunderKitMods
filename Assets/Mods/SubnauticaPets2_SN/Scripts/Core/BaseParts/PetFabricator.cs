@@ -37,19 +37,25 @@ namespace DaftAppleGames.SubnauticaPets.BaseParts
 
         private Vector3 _spawnPoint;
         private GameObject _baseParentGameObject;
+        private bool _isInitialised;
+
+        private void Update()
+        {
+            // While loading a save, the game can start the fabricator before it puts it in its base
+            if (_isInitialised || WaitScreen.IsWaiting || !transform.parent)
+            {
+                return;
+            }
+
+            _isInitialised = true;
+            Initialise();
+        }
 
         /// <summary>
         /// Initialise the component
         /// </summary>
-        private void Start()
+        private void Initialise()
         {
-
-            if (transform.parent == null)
-            {
-                // We're probably in the prefab, so return.
-                return;
-            }
-
             CrafterGhostModel ghostModel = GetComponent<CrafterGhostModel>();
             if (ghostModel != null)
             {
@@ -58,6 +64,11 @@ namespace DaftAppleGames.SubnauticaPets.BaseParts
 
             SetParentBaseObject();
             _baseParentGameObject = gameObject.transform.parent.gameObject;
+
+            // The lighting can have been chosen before the fabricator was in its base
+            SkyApplier skyApplier = GetComponent<SkyApplier>();
+            skyApplier.SetSky(skyApplier.anchorSky);
+
             StartCoroutine(InitializeCrafterPowerAsync());
         }
 

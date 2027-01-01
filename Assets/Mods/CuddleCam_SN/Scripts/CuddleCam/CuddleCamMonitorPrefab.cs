@@ -125,6 +125,8 @@ namespace DaftAppleGames.CuddleCam_SN
                 ClassId,
                 Info.TechType,
                 LargeWorldEntity.CellLevel.Medium);
+            // While loading a save, the game can start this before the monitor is in its base, and would then move it out of the base
+            prefabGameObject.GetComponent<LargeWorldEntity>().enabled = false;
             PrefabUtils.AddConstructable(
                 prefabGameObject,
                 Info.TechType,

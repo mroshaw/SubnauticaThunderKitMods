@@ -219,6 +219,7 @@ namespace DaftAppleGames.SubnauticaPets.Pets
             foreach (Pet pet in loadedPets)
             {
                 pet.LoadPetData();
+                pet.RefreshBase();
                 RegisterPet(pet);
             }
 

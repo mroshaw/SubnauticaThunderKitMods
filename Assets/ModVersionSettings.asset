@@ -163,14 +163,8 @@ MonoBehaviour:
     currentPublishedVersion:
       major: 1
       minor: 2
-      patch: 0
-    changeLogForNextPublish: 'Small tweak to remove unnecessary rotation patch.
-
-      Base
-      projectors now change colour alongwith the hologram.
-
-      Fixed potential
-      issue where Holo Display becomes unparented to base piece.'
+      patch: 1
+    changeLogForNextPublish: 
     publishingSites: -1
     nexusMods:
       fileGroupId: 8723361
@@ -205,9 +199,8 @@ MonoBehaviour:
     currentPublishedVersion:
       major: 1
       minor: 7
-      patch: 0
-    changeLogForNextPublish: Replaced deprecated Nautilus components to support future
-      Nautilus versions.
+      patch: 1
+    changeLogForNextPublish: 
     publishingSites: -1
     nexusMods:
       fileGroupId: 2428891
@@ -317,7 +310,10 @@ MonoBehaviour:
     changeLogForNextPublish: 'Replaced deprecated Nautilus components to support
       future Nautilus versions.
 
-      Fixed picture frame NRE warning.'
+      Fixed picture frame NRE warning.
+
+      Fixed
+      potential issue with Fabricator being unparented from the base piece.'
     publishingSites: -1
     nexusMods:
       fileGroupId: 2083597

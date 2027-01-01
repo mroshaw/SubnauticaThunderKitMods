@@ -2968,7 +2968,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   maxDiameter: 2
   maxHeight: 1.4
-  lensRenderers: []
+  glowRenderers: []
 --- !u!114 &4329062724743550101
 MonoBehaviour:
   m_ObjectHideFlags: 0

@@ -50,6 +50,7 @@ namespace DaftAppleGames.SubnauticaPets.BaseParts
         private bool _inKillCountdown;
 
         private bool _isConstructed;
+        private bool _isInitialised;
         private int _numPetsManaged;
         private string _petNameText = "";
         private PowerConsumer _powerConsumer;
@@ -85,8 +86,6 @@ namespace DaftAppleGames.SubnauticaPets.BaseParts
             UpdateVersionText();
             SetPetButtonsInteractable();
             SetEmitters();
-            SetParentBaseObject();
-            StartCoroutine(InitializePowerStateAsync());
             // StartCoroutine(CleanupAsync(2.0f));
         }
 
@@ -95,6 +94,13 @@ namespace DaftAppleGames.SubnauticaPets.BaseParts
         /// </summary>
         private void Update()
         {
+            // While loading a save, the game can start the console before it puts it in its base
+            if (!_isInitialised && !WaitScreen.IsWaiting)
+            {
+                _isInitialised = true;
+                InitialiseInBase();
+            }
+
             if (!_powerStateReady)
             {
                 return;
@@ -107,6 +113,26 @@ namespace DaftAppleGames.SubnauticaPets.BaseParts
                 _hasPower = isPowered;
                 ConstructedOrPowerStateChanged();
             }
+        }
+
+        /// <summary>
+        ///     Finds the base, power and lighting, once the console has been put in its base
+        /// </summary>
+        private void InitialiseInBase()
+        {
+            SetParentBaseObject();
+
+            // The power consumer only looks for power once, which can have been too early
+            if (_powerConsumer && !_powerConsumer.powerRelay)
+            {
+                _powerConsumer.Start();
+            }
+
+            // The lighting of the frame can have been chosen too early in the same way
+            SkyApplier skyApplier = transform.parent.GetComponentInChildren<SkyApplier>();
+            skyApplier.SetSky(skyApplier.anchorSky);
+
+            StartCoroutine(InitializePowerStateAsync());
         }
 
         private IEnumerator InitializePowerStateAsync()

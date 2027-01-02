@@ -38,7 +38,7 @@ namespace DaftAppleGames.CuddlefishRecall_SN.Patches
                 recallPing.minDist = recallAction.ArrivalTolerance;
                 recallPing.range = 10f;
                 recallPing.SetColor(0);
-                recallPing.SetVisible(false);
+                recallAction.UpdateIdlePing();
                 ModDebugLog.LogDebug("Added PingInstance component.");
                 
                 // Make sure the new RecallAction is registered

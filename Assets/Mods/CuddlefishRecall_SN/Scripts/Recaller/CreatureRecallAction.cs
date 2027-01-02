@@ -35,6 +35,15 @@ namespace DaftAppleGames.CuddlefishRecall_SN
         }
 
         /// <summary>
+        /// Picks up any indicator setting change made while the Cuddlefish was inactive, such as in the inventory
+        /// </summary>
+        public override void OnEnable()
+        {
+            base.OnEnable();
+            UpdateIdlePing();
+        }
+
+        /// <summary>
         /// Returns the recall priority while a recall is active
         /// </summary>
         public override float Evaluate(Creature targetCreature, float time) =>
@@ -72,14 +81,14 @@ namespace DaftAppleGames.CuddlefishRecall_SN
             }
 
             isRecalling = false;
-            recallPing.SetVisible(false);
+            UpdateIdlePing();
             return false;
         }
 
         internal void CompleteRecall(int index)
         {
             isRecalling = false;
-            recallPing.SetVisible(false);
+            UpdateIdlePing();
             creature.leashPosition = transform.position;
             cuteFish.followingPlayer = true;
             ErrorMessage.AddMessage($"Cuddlefish {index} has arrived!");
@@ -94,7 +103,21 @@ namespace DaftAppleGames.CuddlefishRecall_SN
         internal void CancelRecall()
         {
             isRecalling = false;
-            recallPing.SetVisible(false);
+            UpdateIdlePing();
+        }
+
+        /// <summary>
+        /// Shows or hides the indicator when no recall is active, based on the mod options
+        /// </summary>
+        internal void UpdateIdlePing()
+        {
+            if (isRecalling)
+            {
+                return;
+            }
+
+            recallPing.SetLabel("Cuddlefish");
+            recallPing.SetVisible(CuddlefishRecallPlugin.ConfigFile.AlwaysShowIndicator && cuteFish.liveMixin.IsAlive());
         }
     }
 }

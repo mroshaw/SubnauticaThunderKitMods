@@ -23,6 +23,7 @@ There is no controller button set by default. You can change the key and control
 Go into Options > Mods, where you can tweak some settings:
 [list]
 [*][b]Recall Method:[/b] choose whether your Cuddlefish teleport to you instantly, or swim to you naturally.[/*]
+[*][b]Always Show Indicator:[/b] keep the HUD location indicator visible at all times, not just while your Cuddlefish are being recalled. This is off by default.[/*]
 [/list]
 [size=5][color=#4DD8FF][b]Installation and Dependencies[/b][/color][/size]
 [quote][b][color=#FFB84D]IMPORTANT![/color][/b] This mod needs the latest versions of [url=https://www.nexusmods.com/subnautica/mods/1108]BepInEx[/url] and [url=https://www.nexusmods.com/subnautica/mods/1262]Nautilus[/url], and only works with the 2025 patch and later game versions.[/quote]

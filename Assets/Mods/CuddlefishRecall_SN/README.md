@@ -7,6 +7,7 @@ Lost your precious Cuddlefish? No problem, the Cuddlefish Recall mod is here to 
 - Bring all of your spawned Cuddlefish to your location at the press of a button.
 - The mod can be configured to instantly teleport Cuddlefish, or set them swimming naturally to their destination.
 - Cuddlefish locations and distances, while being recalled, are shown in the HUD UI.
+- Optionally keep the location indicator visible at all times, not just during a recall.
 - Constantly tops up all of your Cuddlefish's health, just to keep them safe and sound!
 - Feeding your Cuddlefish treats fully restores its health.
 - Configuration can be tweaked via the Options > Mods menu.

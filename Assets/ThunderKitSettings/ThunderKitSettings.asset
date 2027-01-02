@@ -27,8 +27,8 @@ MonoBehaviour:
   CachedImageCount: 11
   CacheSize: 0.51
   MarkdownOpenMode: 1
-  SelectedPipeline: {fileID: 11400000, guid: b9e40e7f4b1ab1b48a2da76a4a3c5e66, type: 2}
-  SelectedManifest: {fileID: 11400000, guid: 87fefca873535b841bb06e2482f7d0a4, type: 2}
+  SelectedPipeline: {fileID: 11400000, guid: 5b9aad888efc401e91971fd281afa2ba, type: 2}
+  SelectedManifest: {fileID: 11400000, guid: 827650783cd96444ab2cbbc2b233836b, type: 2}
   QuickAccessPipelines:
   - {fileID: 11400000, guid: f0f9f70dee4aa5b46983915d3029fed8, type: 2}
   - {fileID: 11400000, guid: b9e40e7f4b1ab1b48a2da76a4a3c5e66, type: 2}
@@ -37,11 +37,11 @@ MonoBehaviour:
   QuickAccessManifests:
   - {fileID: 11400000, guid: 90a058df81b33224f987de368016a76c, type: 2}
   - {fileID: 11400000, guid: 2902aab298b6abf48bd6fddb3e14f092, type: 2}
+  - {fileID: 11400000, guid: 87fefca873535b841bb06e2482f7d0a4, type: 2}
   - {fileID: 11400000, guid: 18c34aa92e989be41b953dd54b6b22ae, type: 2}
   - {fileID: 11400000, guid: 613d843feae198348800e55bdbc2c415, type: 2}
   - {fileID: 11400000, guid: 4a8c87bb1d52fad48a5bce85fe2ece58, type: 2}
   - {fileID: 11400000, guid: 827650783cd96444ab2cbbc2b233836b, type: 2}
-  - {fileID: 11400000, guid: 87fefca873535b841bb06e2482f7d0a4, type: 2}
   - {fileID: 11400000, guid: 01283e90eab885f4ea5f8ec85f2ec92f, type: 2}
   - {fileID: 11400000, guid: cb7c8c5f6acea5f47b76b13d3815ec7f, type: 2}
   - {fileID: 11400000, guid: 51a2d345f7443ae4ea8d59e652c21d05, type: 2}

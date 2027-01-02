@@ -12,7 +12,8 @@ I also maintain an equivalent [Subnautica: Below Zero repository](https://github
 - [Auto Locker Labels SN](https://github.com/mroshaw/SubnauticaThunderKitMods/tree/main/Assets/Mods/AutoLockerLabels_SN) - dynamic labels for lockers, based on their contents.
 - [CuddleCam SN](https://github.com/mroshaw/SubnauticaThunderKitMods/tree/main/Assets/Mods/CuddleCam_SN) - adds remote viewing screens to see through the eyes of your Cuddlefish.
 - [Cuddlefish Recall SN](https://github.com/mroshaw/SubnauticaThunderKitMods/tree/main/Assets/Mods/CuddlefishRecall_SN) - adds a keyboard shortcut to call a friendly Cuddlefish to the player's location.
-- [More Aquariums SN](https://github.com/mroshaw/SubnauticaThunderKitMods/tree/main/Assets/Mods/MoreAquariums_SN) - adds new buildable aquariums to the habitat builder, and a custom fish movement component.
+- [Holo Displays SN](https://github.com/mroshaw/SubnauticaThunderKitMods/tree/main/Assets/Mods/HoloDisplays_SN) - adds a new buildable "Holo Display" for showing off 3D rotating holograms of your discoveries.
+- [More Aquariums SN](https://github.com/mroshaw/SubnauticaThunderKitMods/tree/main/Assets/Mods/BiggerAquariums_SN) - adds new buildable aquariums to the habitat builder, and a custom fish movement component.
 - [Save My Eyes: Ultimate Edition SN](https://github.com/mroshaw/SubnauticaThunderKitMods/tree/main/Assets/Mods/SaveMyEyesUltimateEdition_SN) - adds QoL features for players with photosensitivity and light sensitivity.
 - [Startup Commands SN](https://github.com/mroshaw/SubnauticaThunderKitMods/tree/main/Assets/Mods/StartupCommands_SN) - allow players to configure a list of console commands to run every time the game is started.
 - [Subnautica Cheater SN](https://github.com/mroshaw/SubnauticaThunderKitMods/tree/main/Assets/Mods/SubnauticaCheater_SN) - adds cheats for infinite oxygen and health, mainly for use in debugging and testing other mods.

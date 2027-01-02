@@ -12,8 +12,6 @@ namespace DaftAppleGames.MoreAquariums
         
         /// Properties of the aquarium
         private const string ClassId = "CyclopsAquarium";
-        private const string DisplayName = "Cyclops Aquarium";
-        private const string Description = "A Cyclops-shaped glass aquarium with capacity for 4 fish.";
         private const string IconAssetName = "CyclopsAquariumIcon.png";
         private const string PrefabAssetName = "CyclopsAquariumPrefab.prefab";
         
@@ -26,6 +24,6 @@ namespace DaftAppleGames.MoreAquariums
         /// <summary>
         /// Registers the new prefab
         /// </summary>
-        public static void Register() => PrefabInfo = RegisterInternal(ClassId, DisplayName, Description, IconAssetName, PrefabAssetName, Recipe);
+        public static void Register() => PrefabInfo = RegisterInternal(ClassId, IconAssetName, PrefabAssetName, Recipe);
     }
 }

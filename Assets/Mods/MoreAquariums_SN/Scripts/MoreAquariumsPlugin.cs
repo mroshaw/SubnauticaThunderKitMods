@@ -39,6 +39,8 @@ namespace DaftAppleGames.MoreAquariums
             ModDebugLog =  new ModLog(Logger, ConfigFile.DetailedLogging);
             ModAssetUtils = new ModAssetBundleUtils(AssetBundleName, Assembly.GetExecutingAssembly(),true, ModDebugLog);
             BaseAquariumPersistence.Initialize();
+
+            LanguageHandler.RegisterLocalizationFolder();
             
             // Register custom sounds
             RegisterCustomSounds();

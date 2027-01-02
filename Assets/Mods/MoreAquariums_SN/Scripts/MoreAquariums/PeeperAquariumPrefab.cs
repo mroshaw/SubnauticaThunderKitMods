@@ -12,8 +12,6 @@ namespace DaftAppleGames.MoreAquariums
         
         /// Properties of the aquarium
         private const string ClassId = "PeeperAquarium";
-        private const string DisplayName = "Peeper Aquarium";
-        private const string Description = "A Peeper-shaped glass aquarium with capacity for 4 fish.";
         private const string IconAssetName = "PeeperAquariumIcon.png";
         private const string PrefabAssetName = "PeeperAquariumPrefab.prefab";
         
@@ -26,6 +24,6 @@ namespace DaftAppleGames.MoreAquariums
         /// <summary>
         /// Registers the new prefab
         /// </summary>
-        public static void Register() => PrefabInfo = RegisterInternal(ClassId, DisplayName, Description, IconAssetName, PrefabAssetName, Recipe);
+        public static void Register() => PrefabInfo = RegisterInternal(ClassId, IconAssetName, PrefabAssetName, Recipe);
     }
 }
